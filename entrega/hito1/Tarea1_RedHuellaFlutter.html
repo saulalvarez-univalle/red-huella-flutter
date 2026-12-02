@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Tarea 1 - Red Huella Flutter</title>
+<style>
+body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#18343b}
+h1{font-size:18pt;color:#123f4a;margin-bottom:2pt}
+h2{font-size:13pt;color:#176b73;margin-top:12pt;margin-bottom:4pt}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #9fb8bb;padding:3pt 5pt;vertical-align:top;font-size:10pt}
+th{background:#e8f4f3;text-align:left}
+p{margin:3pt 0}
+</style></head><body>
+
+<h1>Red Huella Flutter</h1>
+<p><b>Proyecto Integrador Final Flutter · Tarea 1: Planificación del sprint</b></p>
+<p>Universidad Privada del Valle · Fecha: 02/12/2026</p>
+<p><b>Integrantes:</b> Saul Alvarez · Estefania Laredo</p>
+
+<h2>1. Enlaces</h2>
+<table>
+<tr><th>Recurso</th><th>Enlace</th></tr>
+<tr><td>Repositorio GitHub</td><td>https://github.com/saulalvarez-univalle/red-huella-flutter</td></tr>
+<tr><td>Tablero Trello</td><td>https://trello.com/b/F9d17KYN/red-huella-flutter-sprint-final</td></tr>
+<tr><td>Alcance, MVP y backlog</td><td>https://github.com/saulalvarez-univalle/red-huella-flutter/blob/main/docs/01_alcance_mvp.md</td></tr>
+<tr><td>Primer commit (arranque Flutter)</td><td>https://github.com/saulalvarez-univalle/red-huella-flutter/commit/01894ac</td></tr>
+<tr><td>Primer avance integrado (PR #1)</td><td>https://github.com/saulalvarez-univalle/red-huella-flutter/pull/1</td></tr>
+</table>
+
+<h2>2. Tema y objetivo del sprint</h2>
+<p><b>Tema:</b> adopción responsable de mascotas en Bolivia.</p>
+<p><b>Objetivo:</b> entregar una app Flutter para Android en la que un adoptante inicia sesión, consulta mascotas de refugios verificados, ve en un mapa dónde está el refugio, registra una solicitud de adopción guardada en la nube y marca favoritos guardados en el dispositivo. Un refugio publica una mascota con una foto subida a Cloudinary.</p>
+
+<h2>3. Recorrido MVP</h2>
+<p>Iniciar sesión → consultar mascotas → ver detalle de la mascota y su refugio → ver la ubicación del refugio en el mapa OSM → registrar la solicitud de adopción (Firestore) → guardar como favorita (SQLite) → cerrar sesión.</p>
+<p>Recorrido complementario: el refugio publica una mascota con foto (Cloudinary) y la mascota aparece en el catálogo.</p>
+
+<h2>4. Roles</h2>
+<table>
+<tr><th>Rol</th><th>Qué hace en la app</th></tr>
+<tr><td>Adoptante</td><td>Se registra, consulta mascotas, ve el mapa, envía solicitudes y guarda favoritos.</td></tr>
+<tr><td>Albergue/Refugio</td><td>Publica mascotas con foto (cuenta de prueba con refugio verificado).</td></tr>
+</table>
+
+<h2>5. Pantallas y rutas (go_router)</h2>
+<table>
+<tr><th>Ruta</th><th>Pantalla</th><th>Protegida</th><th>Datos</th></tr>
+<tr><td>/login</td><td>Inicio de sesión</td><td>No</td><td>Firebase Auth</td></tr>
+<tr><td>/registro</td><td>Registro de adoptante</td><td>No</td><td>Auth + Firestore</td></tr>
+<tr><td>/mascotas</td><td>Catálogo</td><td>Sí</td><td>Firestore (lectura)</td></tr>
+<tr><td>/mascotas/:id</td><td>Detalle de mascota y refugio</td><td>Sí</td><td>Firestore + SQLite</td></tr>
+<tr><td>/mascotas/:id/solicitud</td><td>Solicitud de adopción</td><td>Sí</td><td>Firestore (escritura)</td></tr>
+<tr><td>/refugios/:id/mapa</td><td>Mapa del refugio</td><td>Sí</td><td>flutter_map + OpenStreetMap</td></tr>
+<tr><td>/favoritos</td><td>Favoritos</td><td>Sí</td><td>SQLite</td></tr>
+<tr><td>/mis-solicitudes</td><td>Mis solicitudes</td><td>Sí</td><td>Firestore (lectura)</td></tr>
+<tr><td>/publicar</td><td>Publicar mascota con foto</td><td>Sí, rol refugio</td><td>Cloudinary + Firestore</td></tr>
+</table>
+
+<h2>6. Arquitectura</h2>
+<p>MVVM: <b>View</b> (pantallas) → <b>ViewModel</b> (ChangeNotifier con estados de carga, error y datos) → <b>Repository</b> (contratos) → fuentes de datos (Firebase, Cloudinary y SQLite). Las pantallas no acceden directamente a Firebase ni a SQLite.</p>
+
+<h2>7. Esquema de datos</h2>
+<table>
+<tr><th>Base</th><th>Colección / tabla</th><th>Campos principales</th><th>Propósito</th></tr>
+<tr><td>Firestore</td><td>users</td><td>uid, nombreCompleto, email, rol</td><td>Perfil y rol</td></tr>
+<tr><td>Firestore</td><td>albergues</td><td>nombreRefugio, dirección, teléfono, latitud, longitud, estadoVerificacion</td><td>Refugio y ubicación del mapa</td></tr>
+<tr><td>Firestore</td><td>mascotas</td><td>albergueId, nombre, especie, raza, edad, fotosUrls, estadoAdopcion</td><td>Catálogo</td></tr>
+<tr><td>Firestore</td><td>solicitudes_adopcion</td><td>adoptanteUserId, mascotaId, albergueId, datosSolicitante, estado, fecha</td><td>Solicitudes de adopción</td></tr>
+<tr><td>SQLite</td><td>favoritos</td><td>user_id, mascota_id, nombre, especie, foto_url, refugio_nombre, fecha</td><td>Favoritos sin conexión</td></tr>
+<tr><td>Cloudinary</td><td>Carpeta del proyecto</td><td>secure_url de la imagen</td><td>Fotos de mascotas (subida unsigned, sin secretos)</td></tr>
+</table>
+
+<h2>8. Backlog priorizado y distribución</h2>
+<table>
+<tr><th>ID</th><th>Tarea</th><th>Responsable</th><th>Fecha</th><th>Criterio de aceptación</th></tr>
+<tr><td>RH-01</td><td>Alcance, tablero y repositorio</td><td>Saul</td><td>02/12</td><td>Tablero con 5 listas y repositorio con primer commit</td></tr>
+<tr><td>RH-02</td><td>Estructura MVVM + go_router</td><td>Saul</td><td>03/12</td><td>4+ pantallas navegables y rutas protegidas</td></tr>
+<tr><td>RH-03</td><td>Firebase Auth: inicio y cierre de sesión</td><td>Saul</td><td>04/12</td><td>Sin sesión redirige a /login</td></tr>
+<tr><td>RH-04</td><td>Catálogo y detalle desde Firestore</td><td>Saul</td><td>04/12</td><td>Solo mascotas de refugios verificados</td></tr>
+<tr><td>RH-05</td><td>Solicitud de adopción en Firestore</td><td>Saul</td><td>05/12</td><td>Formulario validado crea la solicitud Pendiente</td></tr>
+<tr><td>RH-06</td><td>Favoritos en SQLite</td><td>Saul</td><td>04/12</td><td>Persisten tras reiniciar la app</td></tr>
+<tr><td>RH-07</td><td>Mapa OSM del refugio</td><td>Saul</td><td>05/12</td><td>Marcador y atribución visible</td></tr>
+<tr><td>RH-08</td><td>Foto de mascota en Cloudinary</td><td>Saul</td><td>05/12</td><td>Foto subida visible en el catálogo</td></tr>
+<tr><td>RH-09</td><td>Carga, validaciones y errores</td><td>Saul y Estefania</td><td>06/12</td><td>Indicadores de carga y mensajes claros</td></tr>
+<tr><td>RH-10</td><td>Reglas de Firestore y datos de prueba</td><td>Saul</td><td>05/12</td><td>Reglas probadas y datos ficticios</td></tr>
+<tr><td>RH-11</td><td>Revisión de UX</td><td>Estefania</td><td>06/12</td><td>Observaciones registradas y aplicadas</td></tr>
+<tr><td>RH-12</td><td>Pruebas: recorrido completo y 3 casos</td><td>Estefania</td><td>08/12</td><td>3 casos con resultado real</td></tr>
+<tr><td>RH-13</td><td>README, informe, guion de demo y defensa</td><td>Saul y Estefania</td><td>08/12</td><td>Documentos en el repositorio</td></tr>
+<tr><td>RH-14</td><td>Video de demostración</td><td>Saul y Estefania</td><td>09/12</td><td>Video con ambos integrantes</td></tr>
+</table>
+
+<h2>9. Estado al cierre de la Tarea 1</h2>
+<p>• Tablero Trello creado con las listas Pendiente, En proceso, En revisión, Terminado y Bloqueado, y tareas con responsable, criterio y fecha.</p>
+<p>• Repositorio GitHub con la app Flutter inicial, README y documento de alcance.</p>
+<p>• Primer avance integrado en revisión (PR #1): estructura MVVM, 9 pantallas con go_router y favoritos en SQLite; análisis estático sin problemas y 7 de 7 pruebas aprobadas.</p>
+<p>• Próximo paso: conectar Firebase Auth y Firestore, el mapa OSM y Cloudinary (Tarea 2).</p>
+<p>Uso de IA: permitido por la consigna; queda registrado en docs/registro_ia.md del repositorio.</p>
+
+</body></html>
