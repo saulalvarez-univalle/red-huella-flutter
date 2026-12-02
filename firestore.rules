@@ -1,0 +1,182 @@
+rules_version = '2';
+
+// =========================================================
+// RED HUELLA FLUTTER - Reglas de seguridad de Cloud Firestore
+//
+// Alcance del MVP:
+// - Toda lectura requiere sesión iniciada (Firebase Auth).
+// - El registro desde el cliente en `users` solo permite el rol `Adoptante`.
+// - Solo el dueño de un refugio `Verificado` y activo publica mascotas en él.
+// - Las solicitudes de adopción solo las crea un adoptante activo a su nombre,
+//   en estado `Pendiente`, sobre una mascota `Disponible` y activa de un
+//   refugio visible, y con el `albergueId` real de esa mascota.
+// - Cada adoptante lee únicamente sus propias solicitudes.
+// =========================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -----------------------------------------------------
+    // Funciones auxiliares
+    // -----------------------------------------------------
+
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    function esDueno(userId) {
+      return autenticado() && request.auth.uid == userId;
+    }
+
+    function perfilExiste() {
+      return autenticado() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function perfil() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function cuentaActiva() {
+      return perfilExiste() &&
+        perfil().get("estadoCuenta", "Activo") == "Activo";
+    }
+
+    function esAdoptante() {
+      return cuentaActiva() && perfil().rol == "Adoptante";
+    }
+
+    function esAlbergue() {
+      return cuentaActiva() && perfil().rol == "Albergue/Refugio";
+    }
+
+    function cambios() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    function albergueExiste(albergueId) {
+      return exists(/databases/$(database)/documents/albergues/$(albergueId));
+    }
+
+    function albergue(albergueId) {
+      return get(/databases/$(database)/documents/albergues/$(albergueId)).data;
+    }
+
+    function albergueDelUsuario(albergueId) {
+      return autenticado() &&
+        albergueExiste(albergueId) &&
+        albergue(albergueId).userId == request.auth.uid;
+    }
+
+    function albergueVisible(albergueId) {
+      return albergueExiste(albergueId) &&
+        albergue(albergueId).estadoVerificacion == "Verificado" &&
+        albergue(albergueId).get("activo", true) == true;
+    }
+
+    function mascotaExiste(mascotaId) {
+      return exists(/databases/$(database)/documents/mascotas/$(mascotaId));
+    }
+
+    function mascota(mascotaId) {
+      return get(/databases/$(database)/documents/mascotas/$(mascotaId)).data;
+    }
+
+    // -----------------------------------------------------
+    // users
+    // Solo el dueño lee su perfil; el registro cliente fija rol Adoptante.
+    // -----------------------------------------------------
+
+    match /users/{userId} {
+      allow get: if esDueno(userId);
+      allow list: if false;
+
+      allow create: if esDueno(userId) &&
+        request.resource.data.uid == userId &&
+        request.resource.data.rol == "Adoptante" &&
+        request.resource.data.estadoCuenta == "Activo";
+
+      allow update: if esDueno(userId) &&
+        cuentaActiva() &&
+        cambios().hasOnly(["nombreCompleto", "telefono"]);
+
+      allow delete: if false;
+    }
+
+    // -----------------------------------------------------
+    // albergues
+    // Lectura únicamente con sesión iniciada; verificación fuera del cliente.
+    // -----------------------------------------------------
+
+    match /albergues/{albergueId} {
+      allow read: if autenticado();
+      allow create, update, delete: if false;
+    }
+
+    // -----------------------------------------------------
+    // mascotas
+    // Lectura con sesión; solo el dueño de un refugio Verificado y activo
+    // puede publicar o actualizar sus mascotas.
+    // -----------------------------------------------------
+
+    match /mascotas/{mascotaId} {
+      allow read: if autenticado();
+
+      allow create: if esAlbergue() &&
+        request.resource.data.albergueId is string &&
+        albergueDelUsuario(request.resource.data.albergueId) &&
+        albergueVisible(request.resource.data.albergueId) &&
+        request.resource.data.estadoAdopcion == "Disponible" &&
+        request.resource.data.activo == true;
+
+      allow update: if esAlbergue() &&
+        albergueDelUsuario(resource.data.albergueId) &&
+        albergueVisible(resource.data.albergueId) &&
+        request.resource.data.albergueId == resource.data.albergueId;
+
+      allow delete: if false;
+    }
+
+    // -----------------------------------------------------
+    // solicitudes_adopcion
+    // Privadas: cada adoptante lee las suyas (y el refugio dueño las suyas).
+    // Creación restringida al propio adoptante, en estado Pendiente y con
+    // el albergueId real de la mascota disponible de un refugio visible.
+    // -----------------------------------------------------
+
+    match /solicitudes_adopcion/{solicitudId} {
+      allow get, list: if autenticado() && (
+        esDueno(resource.data.adoptanteUserId) ||
+        albergueDelUsuario(resource.data.albergueId)
+      );
+
+      allow create: if esAdoptante() &&
+        request.resource.data.adoptanteUserId == request.auth.uid &&
+        request.resource.data.estado == "Pendiente" &&
+        request.resource.data.mascotaId is string &&
+        request.resource.data.albergueId is string &&
+        mascotaExiste(request.resource.data.mascotaId) &&
+        mascota(request.resource.data.mascotaId).albergueId ==
+          request.resource.data.albergueId &&
+        mascota(request.resource.data.mascotaId).get("activo", true) == true &&
+        mascota(request.resource.data.mascotaId).estadoAdopcion == "Disponible" &&
+        albergueVisible(request.resource.data.albergueId);
+
+      allow update: if esDueno(resource.data.adoptanteUserId) &&
+        cuentaActiva() &&
+        resource.data.estado == "Pendiente" &&
+        request.resource.data.estado == "Cancelada" &&
+        cambios().hasOnly(["estado"]);
+
+      allow delete: if false;
+    }
+
+    // -----------------------------------------------------
+    // Todo lo no declarado queda denegado.
+    // -----------------------------------------------------
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
