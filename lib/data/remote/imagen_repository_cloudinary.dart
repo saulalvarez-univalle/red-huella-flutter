@@ -18,19 +18,22 @@ class ImagenRepositoryCloudinary implements ImagenRepository {
     String? cloudName,
     String? uploadPreset,
     String? carpeta,
-  })  : _cliente = cliente ?? http.Client(),
-        cloudName = (cloudName ?? defaultCloudName).trim(),
-        uploadPreset = (uploadPreset ?? defaultUploadPreset).trim(),
-        carpeta = (carpeta ?? carpetaPorDefecto).trim();
+  }) : _cliente = cliente ?? http.Client(),
+       cloudName = (cloudName ?? defaultCloudName).trim(),
+       uploadPreset = (uploadPreset ?? defaultUploadPreset).trim(),
+       carpeta = (carpeta ?? carpetaPorDefecto).trim();
 
+  // Sin valores por defecto: la cuenta Cloudinary es propia de Red Huella
+  // Flutter y se configura con --dart-define. Sin configuración, la subida
+  // muestra un error claro en lugar de usar la nube de otro proyecto.
   static const String defaultCloudName = String.fromEnvironment(
     'CLOUDINARY_CLOUD_NAME',
-    defaultValue: 'advd7nre',
+    defaultValue: '',
   );
 
   static const String defaultUploadPreset = String.fromEnvironment(
     'CLOUDINARY_UPLOAD_PRESET',
-    defaultValue: 'vitrina_unsigned',
+    defaultValue: '',
   );
 
   static const String carpetaPorDefecto = 'redhuella-flutter-demo';
@@ -51,9 +54,8 @@ class ImagenRepositoryCloudinary implements ImagenRepository {
   final String carpeta;
 
   /// URL del endpoint de subida de imágenes de Cloudinary.
-  Uri get endpoint => Uri.parse(
-        'https://api.cloudinary.com/v1_1/$cloudName/image/upload',
-      );
+  Uri get endpoint =>
+      Uri.parse('https://api.cloudinary.com/v1_1/$cloudName/image/upload');
 
   /// Construye la petición `multipart/form-data` para subir [rutaArchivo].
   ///
@@ -97,9 +99,7 @@ class ImagenRepositoryCloudinary implements ImagenRepository {
       if (respuesta.statusCode < 200 || respuesta.statusCode >= 300) {
         final detalle = _extraerMensajeError(respuesta.body);
         throw AppException(
-          detalle.isNotEmpty
-              ? 'Cloudinary rechazó la imagen: $detalle'
-              : 'No se pudo subir la imagen. Revisa tu conexión e intenta de nuevo.',
+          detalle.isNotEmpty ? 'Cloudinary rechazó la imagen: $detalle' : 'No se pudo subir la imagen. Revisa tu conexión e intenta de nuevo.',
         );
       }
 
@@ -204,11 +204,7 @@ class ImagenRepositoryCloudinary implements ImagenRepository {
 /// Subclase de [http.MultipartRequest] que notifica progreso de envío entre
 /// `0.0` y `1.0` al consumir el flujo de bytes.
 class _MultipartRequestConProgreso extends http.MultipartRequest {
-  _MultipartRequestConProgreso(
-    super.method,
-    super.url, {
-    this.alProgresar,
-  });
+  _MultipartRequestConProgreso(super.method, super.url, {this.alProgresar});
 
   final void Function(double)? alProgresar;
 

@@ -11,7 +11,7 @@ class _ClienteHttpFalso extends http.BaseClient {
   _ClienteHttpFalso(this._manejador);
 
   final Future<http.StreamedResponse> Function(http.BaseRequest request)
-      _manejador;
+  _manejador;
 
   http.BaseRequest? ultimaPeticion;
 
@@ -41,27 +41,32 @@ void main() {
   });
 
   group('ImagenRepositoryCloudinary - armado de petición', () {
-    test('arma MultipartRequest unsigned con cloud, preset, carpeta y archivo',
-        () async {
-      final repo = ImagenRepositoryCloudinary();
-      final peticion = await repo.construirPeticion(archivoValido.path);
+    test(
+      'arma MultipartRequest unsigned con cloud, preset, carpeta y archivo',
+      () async {
+        final repo = ImagenRepositoryCloudinary(
+          cloudName: 'nube-prueba',
+          uploadPreset: 'preset_prueba',
+        );
+        final peticion = await repo.construirPeticion(archivoValido.path);
 
-      expect(peticion.method, 'POST');
-      expect(
-        peticion.url.toString(),
-        'https://api.cloudinary.com/v1_1/advd7nre/image/upload',
-      );
-      expect(peticion.fields['upload_preset'], 'vitrina_unsigned');
-      expect(peticion.fields['folder'], 'redhuella-flutter-demo');
-      expect(peticion.fields.containsKey('api_secret'), isFalse);
-      expect(peticion.fields.containsKey('api_key'), isFalse);
-      expect(peticion.url.queryParameters, isEmpty);
+        expect(peticion.method, 'POST');
+        expect(
+          peticion.url.toString(),
+          'https://api.cloudinary.com/v1_1/nube-prueba/image/upload',
+        );
+        expect(peticion.fields['upload_preset'], 'preset_prueba');
+        expect(peticion.fields['folder'], 'redhuella-flutter-demo');
+        expect(peticion.fields.containsKey('api_secret'), isFalse);
+        expect(peticion.fields.containsKey('api_key'), isFalse);
+        expect(peticion.url.queryParameters, isEmpty);
 
-      expect(peticion.files, hasLength(1));
-      expect(peticion.files.first.field, 'file');
-      expect(peticion.files.first.filename, 'mascota.jpg');
-      expect(peticion.files.first.length, 256);
-    });
+        expect(peticion.files, hasLength(1));
+        expect(peticion.files.first.field, 'file');
+        expect(peticion.files.first.filename, 'mascota.jpg');
+        expect(peticion.files.first.length, 256);
+      },
+    );
 
     test('permite personalizar cloudName y uploadPreset', () async {
       final repo = ImagenRepositoryCloudinary(
@@ -82,7 +87,7 @@ void main() {
   group('ImagenRepositoryCloudinary - subida sin red', () {
     test('devuelve secure_url y reporta progreso ante respuesta 200', () async {
       const urlEsperada =
-          'https://res.cloudinary.com/advd7nre/image/upload/v1/redhuella-flutter-demo/luna.jpg';
+          'https://res.cloudinary.com/nube-prueba/image/upload/v1/redhuella-flutter-demo/luna.jpg';
       final cliente = _ClienteHttpFalso((_) async {
         final cuerpo = jsonEncode({'secure_url': urlEsperada});
         return http.StreamedResponse(
@@ -92,7 +97,11 @@ void main() {
         );
       });
 
-      final repo = ImagenRepositoryCloudinary(cliente: cliente);
+      final repo = ImagenRepositoryCloudinary(
+        cliente: cliente,
+        cloudName: 'nube-prueba',
+        uploadPreset: 'preset_prueba',
+      );
       final progresos = <double>[];
 
       final resultado = await repo.subir(
@@ -112,13 +121,14 @@ void main() {
         final cuerpo = jsonEncode({
           'error': {'message': 'Upload preset not found'},
         });
-        return http.StreamedResponse(
-          Stream.value(utf8.encode(cuerpo)),
-          400,
-        );
+        return http.StreamedResponse(Stream.value(utf8.encode(cuerpo)), 400);
       });
 
-      final repo = ImagenRepositoryCloudinary(cliente: cliente);
+      final repo = ImagenRepositoryCloudinary(
+        cliente: cliente,
+        cloudName: 'nube-prueba',
+        uploadPreset: 'preset_prueba',
+      );
 
       expect(
         () => repo.subir(archivoValido.path),
@@ -140,7 +150,11 @@ void main() {
         );
       });
 
-      final repo = ImagenRepositoryCloudinary(cliente: cliente);
+      final repo = ImagenRepositoryCloudinary(
+        cliente: cliente,
+        cloudName: 'nube-prueba',
+        uploadPreset: 'preset_prueba',
+      );
 
       expect(
         () => repo.subir(archivoValido.path),
@@ -159,7 +173,11 @@ void main() {
         throw const SocketException('Sin red');
       });
 
-      final repo = ImagenRepositoryCloudinary(cliente: cliente);
+      final repo = ImagenRepositoryCloudinary(
+        cliente: cliente,
+        cloudName: 'nube-prueba',
+        uploadPreset: 'preset_prueba',
+      );
 
       expect(
         () => repo.subir(archivoValido.path),
@@ -173,48 +191,53 @@ void main() {
       );
     });
 
-    test('valida archivo inexistente, extensión no permitida y configuración',
-        () async {
-      final repo = ImagenRepositoryCloudinary();
+    test(
+      'valida archivo inexistente, extensión no permitida y configuración',
+      () async {
+        final repo = ImagenRepositoryCloudinary(
+          cloudName: 'nube-prueba',
+          uploadPreset: 'preset_prueba',
+        );
 
-      await expectLater(
-        repo.subir(p.join(dirTemporal.path, 'no_existe.jpg')),
-        throwsA(
-          isA<AppException>().having(
-            (e) => e.mensaje,
-            'mensaje',
-            contains('No se encontró'),
+        await expectLater(
+          repo.subir(p.join(dirTemporal.path, 'no_existe.jpg')),
+          throwsA(
+            isA<AppException>().having(
+              (e) => e.mensaje,
+              'mensaje',
+              contains('No se encontró'),
+            ),
           ),
-        ),
-      );
+        );
 
-      final archivoPdf = File(p.join(dirTemporal.path, 'documento.pdf'));
-      await archivoPdf.writeAsBytes([1, 2, 3]);
-      await expectLater(
-        repo.subir(archivoPdf.path),
-        throwsA(
-          isA<AppException>().having(
-            (e) => e.mensaje,
-            'mensaje',
-            contains('JPG, PNG o WEBP'),
+        final archivoPdf = File(p.join(dirTemporal.path, 'documento.pdf'));
+        await archivoPdf.writeAsBytes([1, 2, 3]);
+        await expectLater(
+          repo.subir(archivoPdf.path),
+          throwsA(
+            isA<AppException>().having(
+              (e) => e.mensaje,
+              'mensaje',
+              contains('JPG, PNG o WEBP'),
+            ),
           ),
-        ),
-      );
+        );
 
-      final repoSinConfig = ImagenRepositoryCloudinary(
-        cloudName: '',
-        uploadPreset: '',
-      );
-      await expectLater(
-        repoSinConfig.subir(archivoValido.path),
-        throwsA(
-          isA<AppException>().having(
-            (e) => e.mensaje,
-            'mensaje',
-            contains('no está configurada'),
+        final repoSinConfig = ImagenRepositoryCloudinary(
+          cloudName: '',
+          uploadPreset: '',
+        );
+        await expectLater(
+          repoSinConfig.subir(archivoValido.path),
+          throwsA(
+            isA<AppException>().having(
+              (e) => e.mensaje,
+              'mensaje',
+              contains('no está configurada'),
+            ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   });
 }
