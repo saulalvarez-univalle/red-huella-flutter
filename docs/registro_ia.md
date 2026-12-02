@@ -10,7 +10,18 @@ GitHub (`saulalvarez-univalle`). Sus commits llevan la línea
 
 | Fecha (America/La_Paz) | Agente | Tarea | Rama / commit | Resultado |
 |---|---|---|---|---|
-| 02/12/2026 | Claude Code (Opus) | Revisión de la consigna y del sistema web Red Huella; alcance, MVP, backlog | `main` | `docs/01_alcance_mvp.md` |
+| 02/12/2026 | Claude Code (Opus) | Revisión de la consigna y del sistema web Red Huella; alcance, MVP, backlog, contratos MVVM, tablero Trello | `main` (01894ac, 8f4ff10) | `docs/01_alcance_mvp.md`, tablero con 17 tarjetas |
+| 02/12/2026 | Codex (codex-cli 0.167) | Vistas, ViewModels, go_router, SQLite y repositorios de demostración | `feature/mvvm-rutas-sqlite` · [PR #1](https://github.com/saulalvarez-univalle/red-huella-flutter/pull/1) | 9 pantallas, 7/7 pruebas. Su sandbox no podía escribir en Git: los commits los registró el integrador con `Co-Authored-By: Codex` |
+| 02/12/2026 | Gemini en Antigravity (agy) | Firebase Auth/Firestore, mapa OSM, Cloudinary, reglas, semilla y plan de pruebas | `feature/firebase-mapa-cloudinary` · [PR #2](https://github.com/saulalvarez-univalle/red-huella-flutter/pull/2) | 17/17 pruebas Flutter y 24/24 de reglas en emulador. Commits propios con `Co-Authored-By: Gemini` |
+| 02/12/2026 | Claude Code (Opus) | Revisión del PR #2: se quitaron los valores de Cloudinary del sistema original | `feature/firebase-mapa-cloudinary` | La cuenta Cloudinary será propia del proyecto |
+
+## Bloqueos de infraestructura
+
+- **Proyecto Firebase propio:** `firebase projects:create` falla porque se agotó la
+  cuota de proyectos de Google Cloud de la cuenta. Se cerró un proyecto antiguo
+  (autorizado por Saul), pero los proyectos cerrados siguen contando unos 30 días.
+  Mientras tanto se desarrolla con emuladores (`demo-redhuella-flutter`).
+- **Cloudinary propio:** falta iniciar sesión o crear la cuenta (lo hace Saul).
 
 ## Aportes humanos pendientes
 
