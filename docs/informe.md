@@ -1,9 +1,11 @@
 # Informe — Red Huella Flutter
 
 Proyecto Integrador Final Flutter · Universidad Privada del Valle
+
 Integrantes: Saul Alvarez · Estefania Laredo · Fecha: 09/12/2026
 
 Repositorio: https://github.com/saulalvarez-univalle/red-huella-flutter
+
 Tablero: https://trello.com/b/F9d17KYN/red-huella-flutter-sprint-final
 
 ## 1. Objetivo

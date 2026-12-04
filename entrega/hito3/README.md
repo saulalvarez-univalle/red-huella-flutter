@@ -15,9 +15,15 @@ Paquete para publicar en Teams. La publicación la hace un integrante.
 | async/await, carga, validaciones y errores | `ScreenModel`, `ScreenState`, `form_fields.dart` | Hecho |
 | Git, GitHub y Trello | repositorio, PR, tablero | Hecho |
 | README | `README.md` | Hecho |
-| Informe (máx. 3 páginas) | `docs/informe.md` | Borrador; completar aportes de Estefania |
+| Informe (máx. 3 páginas) | `docs/informe.md` · `Informe_RedHuellaFlutter.docx` | Listo; falta la fila de aportes de Estefania |
 | 3 pruebas con resultados | `docs/informe.md` §4, `docs/evidencias/` | Hechas por el integrador; falta la ejecución de Estefania |
 | Video con ambos integrantes | `docs/guion_demo.md` | Pendiente (humano) |
+
+## Archivos para subir
+
+- `Informe_RedHuellaFlutter.docx` (generado desde `docs/informe.md`; copia en Descargas).
+- Video del recorrido técnico: `docs/evidencias/demo_recorrido.mp4`.
+- Video con ambos integrantes: _pendiente_.
 
 ## Enlaces para Teams
 
