@@ -19,6 +19,7 @@ import 'package:red_huella/viewmodels/session_model.dart';
 import 'package:red_huella/views/catalog_view.dart';
 import 'package:red_huella/views/login_view.dart';
 import 'package:red_huella/views/publish_pet_view.dart';
+import 'package:red_huella/widgets/mapa_refugio.dart';
 
 void main() {
   late FakeAuthRepository auth;
@@ -191,7 +192,8 @@ void main() {
 
       await tester.tap(find.text('Ver ubicación'));
       await tester.pumpAndSettle();
-      expect(find.byType(Placeholder), findsOneWidget);
+      expect(find.byType(MapaRefugio), findsOneWidget);
+      expect(find.text(MapaRefugio.textoAtribucionOsm), findsWidgets);
 
       router.go('/favoritos');
       await tester.pumpAndSettle();

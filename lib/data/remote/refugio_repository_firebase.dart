@@ -10,7 +10,7 @@ import 'firebase_config.dart';
 /// Usa un solo `where()` por consulta para evitar índices compuestos.
 class RefugioRepositoryFirebase implements RefugioRepository {
   RefugioRepositoryFirebase({FirebaseFirestore? firestore})
-      : _firestore = firestore ?? FirebaseFirestore.instance;
+    : _firestore = firestore ?? FirebaseFirestore.instance;
 
   final FirebaseFirestore _firestore;
 
@@ -28,7 +28,9 @@ class RefugioRepositoryFirebase implements RefugioRepository {
 
       final refugio = Refugio.fromMap(doc.id, data);
       if (!refugio.esVisible) {
-        throw const AppException('Este refugio no está disponible actualmente.');
+        throw const AppException(
+          'Este refugio no está disponible actualmente.',
+        );
       }
       return refugio;
     } catch (error) {
@@ -42,8 +44,7 @@ class RefugioRepositoryFirebase implements RefugioRepository {
   @override
   Future<Refugio?> delUsuario(String userId) async {
     try {
-      final snap =
-          await _albergues.where('userId', isEqualTo: userId).get();
+      final snap = await _albergues.where('userId', isEqualTo: userId).get();
       if (snap.docs.isEmpty) {
         return null;
       }

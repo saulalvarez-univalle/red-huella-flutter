@@ -57,7 +57,10 @@ void main() {
       expect(find.byIcon(Icons.location_pin), findsOneWidget);
       // ignore: deprecated_member_use
       expect(find.byType(RichAttributionWidget), findsOneWidget);
-      expect(find.text('© OpenStreetMap contributors'), findsAtLeastNWidgets(1));
+      expect(
+        find.text('© OpenStreetMap contributors'),
+        findsAtLeastNWidgets(1),
+      );
 
       final tileLayer = tester.widget<TileLayer>(find.byType(TileLayer));
       expect(MapaRefugio.userAgentPackageName, 'bo.edu.univalle.red_huella');

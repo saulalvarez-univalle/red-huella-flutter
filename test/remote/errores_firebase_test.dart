@@ -66,21 +66,18 @@ void main() {
         'Ese correo electrónico ya está registrado.',
       );
       expect(
-        traducirErrorFirebase(
-          FirebaseAuthException(code: 'invalid-email'),
-        ).mensaje,
+        traducirErrorFirebase(FirebaseAuthException(code: 'invalid-email'))
+            .mensaje,
         'El correo electrónico no tiene un formato válido.',
       );
       expect(
-        traducirErrorFirebase(
-          FirebaseAuthException(code: 'weak-password'),
-        ).mensaje,
+        traducirErrorFirebase(FirebaseAuthException(code: 'weak-password'))
+            .mensaje,
         contains('al menos 6 caracteres'),
       );
       expect(
-        traducirErrorFirebase(
-          FirebaseAuthException(code: 'user-disabled'),
-        ).mensaje,
+        traducirErrorFirebase(FirebaseAuthException(code: 'user-disabled'))
+            .mensaje,
         contains('suspendida'),
       );
       expect(
@@ -94,7 +91,10 @@ void main() {
     test('traduce códigos de Cloud Firestore (FirebaseException)', () {
       expect(
         traducirErrorFirebase(
-          FirebaseException(plugin: 'cloud_firestore', code: 'permission-denied'),
+          FirebaseException(
+            plugin: 'cloud_firestore',
+            code: 'permission-denied',
+          ),
         ).mensaje,
         'No tienes permiso para realizar esta acción.',
       );

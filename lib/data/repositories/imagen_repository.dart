@@ -5,5 +5,8 @@
 abstract class ImagenRepository {
   /// Sube el archivo local y devuelve la `secure_url` de Cloudinary.
   /// [alProgresar] recibe valores de 0 a 1 cuando hay progreso disponible.
-  Future<String> subir(String rutaArchivo, {void Function(double)? alProgresar});
+  Future<String> subir(
+    String rutaArchivo, {
+    void Function(double)? alProgresar,
+  });
 }

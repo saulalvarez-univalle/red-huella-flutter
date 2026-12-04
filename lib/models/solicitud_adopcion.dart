@@ -44,16 +44,16 @@ class DatosSolicitante {
   final String motivacion;
 
   Map<String, dynamic> toMap() => {
-        'nombre': nombre,
-        'telefono': telefono,
-        'tipoVivienda': tipoVivienda,
-        'motivacion': motivacion,
-      };
+    'nombre': nombre,
+    'telefono': telefono,
+    'tipoVivienda': tipoVivienda,
+    'motivacion': motivacion,
+  };
 
   factory DatosSolicitante.fromMap(Map<String, dynamic> m) => DatosSolicitante(
-        nombre: (m['nombre'] ?? '') as String,
-        telefono: (m['telefono'] ?? '') as String,
-        tipoVivienda: (m['tipoVivienda'] ?? '') as String,
-        motivacion: (m['motivacion'] ?? '') as String,
-      );
+    nombre: (m['nombre'] ?? '') as String,
+    telefono: (m['telefono'] ?? '') as String,
+    tipoVivienda: (m['tipoVivienda'] ?? '') as String,
+    motivacion: (m['motivacion'] ?? '') as String,
+  );
 }

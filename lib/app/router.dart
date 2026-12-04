@@ -17,6 +17,7 @@ import '../viewmodels/login_model.dart';
 import '../viewmodels/my_requests_model.dart';
 import '../viewmodels/pet_detail_model.dart';
 import '../viewmodels/publish_pet_model.dart';
+import '../viewmodels/refuge_map_model.dart';
 import '../viewmodels/registration_model.dart';
 import '../viewmodels/request_model.dart';
 import '../viewmodels/session_model.dart';
@@ -130,8 +131,21 @@ GoRouter createRouter(
       ),
       GoRoute(
         path: '/refugios/:id/mapa',
-        builder: (context, state) =>
-            RefugeMapView(refugeId: state.pathParameters['id']!),
+        builder: (context, state) {
+          final refugeId = state.pathParameters['id']!;
+          return ChangeNotifierProvider(
+            key: ValueKey(refugeId),
+            create: (context) {
+              final model = RefugeMapModel(
+                context.read<RefugioRepository>(),
+                refugeId,
+              );
+              unawaited(model.load());
+              return model;
+            },
+            child: const RefugeMapView(),
+          );
+        },
       ),
       GoRoute(
         path: '/favoritos',

@@ -12,7 +12,7 @@ import 'firebase_config.dart';
 /// (visibilidad del refugio, estado activo y orden) en memoria.
 class MascotaRepositoryFirebase implements MascotaRepository {
   MascotaRepositoryFirebase({FirebaseFirestore? firestore})
-      : _firestore = firestore ?? FirebaseFirestore.instance;
+    : _firestore = firestore ?? FirebaseFirestore.instance;
 
   final FirebaseFirestore _firestore;
 
@@ -42,15 +42,18 @@ class MascotaRepositoryFirebase implements MascotaRepository {
           .where('estadoAdopcion', isEqualTo: 'Disponible')
           .get();
 
-      final disponibles = snapMascotas.docs
-          .map((doc) => Mascota.fromMap(doc.id, _normalizarMapa(doc.data())))
-          .where(
-            (mascota) =>
-                mascota.disponible &&
-                refugiosVisibles.contains(mascota.albergueId),
-          )
-          .toList()
-        ..sort(_compararRecientesPrimero);
+      final disponibles =
+          snapMascotas.docs
+              .map(
+                (doc) => Mascota.fromMap(doc.id, _normalizarMapa(doc.data())),
+              )
+              .where(
+                (mascota) =>
+                    mascota.disponible &&
+                    refugiosVisibles.contains(mascota.albergueId),
+              )
+              .toList()
+            ..sort(_compararRecientesPrimero);
 
       return disponibles;
     } catch (error) {

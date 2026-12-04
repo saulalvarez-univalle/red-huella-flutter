@@ -9,11 +9,9 @@ import 'firebase_config.dart';
 /// Implementación de [AuthRepository] con Firebase Authentication y el perfil
 /// guardado en Firestore (`users/{uid}`).
 class AuthRepositoryFirebase implements AuthRepository {
-  AuthRepositoryFirebase({
-    FirebaseAuth? auth,
-    FirebaseFirestore? firestore,
-  })  : _auth = auth ?? FirebaseAuth.instance,
-        _firestore = firestore ?? FirebaseFirestore.instance;
+  AuthRepositoryFirebase({FirebaseAuth? auth, FirebaseFirestore? firestore})
+    : _auth = auth ?? FirebaseAuth.instance,
+      _firestore = firestore ?? FirebaseFirestore.instance;
 
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
@@ -168,9 +166,9 @@ class AuthRepositoryFirebase implements AuthRepository {
   }
 
   Usuario _usuarioRespaldo(User firebaseUser) => Usuario(
-        uid: firebaseUser.uid,
-        nombreCompleto: firebaseUser.displayName ?? '',
-        email: firebaseUser.email ?? '',
-        rol: Usuario.rolAdoptante,
-      );
+    uid: firebaseUser.uid,
+    nombreCompleto: firebaseUser.displayName ?? '',
+    email: firebaseUser.email ?? '',
+    rol: Usuario.rolAdoptante,
+  );
 }

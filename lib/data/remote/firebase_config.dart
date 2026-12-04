@@ -107,8 +107,7 @@ class FirebaseConfig {
 /// con mensajes claros en español para mostrar al usuario.
 AppException traducirErrorFirebase(
   Object error, {
-  String mensajePorDefecto =
-      'Ocurrió un error inesperado. Intenta nuevamente.',
+  String mensajePorDefecto = 'Ocurrió un error inesperado. Intenta nuevamente.',
 }) {
   if (error is AppException) {
     return error;
@@ -121,8 +120,7 @@ AppException traducirErrorFirebase(
       'wrong-password' ||
       'user-not-found' ||
       'invalid-login-credentials' ||
-      'invalid_login_credentials' =>
-        'Correo o contraseña incorrectos.',
+      'invalid_login_credentials' => 'Correo o contraseña incorrectos.',
       'invalid-email' => 'El correo electrónico no tiene un formato válido.',
       'email-already-in-use' => 'Ese correo electrónico ya está registrado.',
       'weak-password' =>
@@ -146,18 +144,15 @@ AppException traducirErrorFirebase(
     final codigo = error.code.toLowerCase();
     final mensaje = switch (codigo) {
       'permission-denied' => 'No tienes permiso para realizar esta acción.',
-      'unavailable' ||
-      'deadline-exceeded' =>
+      'unavailable' || 'deadline-exceeded' =>
         'Sin conexión con el servidor. Revisa tu red e intenta de nuevo.',
       'not-found' => 'No se encontró el registro solicitado.',
       'already-exists' => 'El registro ya existe.',
       'unauthenticated' => 'Tu sesión expiró. Inicia sesión nuevamente.',
-      'invalid-argument' ||
-      'failed-precondition' =>
+      'invalid-argument' || 'failed-precondition' =>
         'Los datos enviados no son válidos para esta operación.',
       'cancelled' => 'La operación fue cancelada.',
-      'resource-exhausted' =>
-        'El servicio está temporalmente ocupado. Intenta de nuevo en unos minutos.',
+      'resource-exhausted' => 'El servicio está temporalmente ocupado. Intenta de nuevo en unos minutos.',
       _ => 'Ocurrió un error al comunicarse con el servidor. Intenta de nuevo.',
     };
     return AppException(mensaje, causa: error);
