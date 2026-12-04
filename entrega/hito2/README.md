@@ -10,7 +10,7 @@ Paquete para publicar en Teams. La publicación la hace un integrante.
 | Tablero Trello | https://trello.com/b/F9d17KYN/red-huella-flutter-sprint-final |
 | PR #1 · MVVM, rutas y SQLite | https://github.com/saulalvarez-univalle/red-huella-flutter/pull/1 |
 | PR #2 · Firebase, mapa OSM y Cloudinary | https://github.com/saulalvarez-univalle/red-huella-flutter/pull/2 |
-| PR de integración | _se completa al abrirlo_ |
+| PR #3 · Integración | https://github.com/saulalvarez-univalle/red-huella-flutter/pull/3 |
 | Evidencias (capturas) | https://github.com/saulalvarez-univalle/red-huella-flutter/tree/main/docs/evidencias |
 
 ## Qué se demuestra
@@ -29,5 +29,7 @@ Probado el 04/12/2026 en el emulador Android con los emuladores de Firebase.
 
 ## Pendiente antes de publicar
 
-- [ ] Fusionar el PR de integración en `main`.
+- [ ] Fusionar el PR #3 en `main`.
+
+Documento para subir: `Tarea2_RedHuellaFlutter.docx` (copia en Descargas).
 - [ ] Estefania: primer commit propio y revisión de UX.
