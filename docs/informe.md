@@ -1,9 +1,11 @@
 # Informe — Red Huella Flutter
 
 Proyecto Integrador Final Flutter · Universidad Privada del Valle
+
 Integrantes: Saul Alvarez · Estefania Laredo · Fecha: 09/12/2026
 
 Repositorio: https://github.com/saulalvarez-univalle/red-huella-flutter
+
 Tablero: https://trello.com/b/F9d17KYN/red-huella-flutter-sprint-final
 
 ## 1. Objetivo
@@ -63,8 +65,8 @@ Automatizadas (04/12/2026): `flutter analyze` sin problemas; `flutter test`
 25/25 (ViewModels, rutas protegidas, SQLite, errores de Firebase, mapa y
 Cloudinary con cliente simulado); reglas de Firestore 24/24.
 
-Pruebas funcionales en el emulador Android contra Firebase local (capturas en
-`docs/evidencias/`):
+Pruebas funcionales en el emulador Android contra Firebase local (capturas y
+video del recorrido en `docs/evidencias/`):
 
 | # | Caso | Pasos | Resultado esperado | Resultado obtenido |
 |---|---|---|---|---|
