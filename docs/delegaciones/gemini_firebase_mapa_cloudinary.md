@@ -33,8 +33,7 @@ modifiques ningún proyecto real de Firebase de la cuenta.
   `ImagenRepository` con `http.MultipartRequest` a
   `https://api.cloudinary.com/v1_1/<cloud>/image/upload`, preset unsigned,
   carpeta `redhuella-flutter-demo`. `CLOUDINARY_CLOUD_NAME` y
-  `CLOUDINARY_UPLOAD_PRESET` por `--dart-define` (valores por defecto
-  `advd7nre` y `vitrina_unsigned`, públicos). Nunca un API Secret.
+  `CLOUDINARY_UPLOAD_PRESET` por `--dart-define` (valores por defecto   `advd7nre` y `vitrina_unsigned`, públicos). Nunca un API Secret.
 - `lib/widgets/mapa_refugio.dart`: `MapaRefugio({required Refugio refugio})`
   con flutter_map, capa de teselas OSM con `userAgentPackageName:
   'bo.edu.univalle.red_huella'`, un `Marker` en el refugio y
