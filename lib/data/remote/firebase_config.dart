@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../core/app_exception.dart';
@@ -114,7 +115,20 @@ AppException traducirErrorFirebase(
   }
 
   if (error is FirebaseAuthException) {
-    final codigo = error.code.toLowerCase();
+    // En Android, el emulador de Auth a veces devuelve el motivo solo en el
+    // mensaje (p. ej. INVALID_PASSWORD) con un código genérico.
+    final detalle = (error.message ?? '').toUpperCase();
+    final credencialInvalida = const [
+      'INVALID_PASSWORD',
+      'INVALID_LOGIN_CREDENTIALS',
+      'EMAIL_NOT_FOUND',
+    ].any(detalle.contains);
+    final codigo = credencialInvalida
+        ? 'invalid-credential'
+        : error.code.toLowerCase();
+    if (kDebugMode) {
+      debugPrint('FirebaseAuthException ${error.code}: ${error.message}');
+    }
     final mensaje = switch (codigo) {
       'invalid-credential' ||
       'wrong-password' ||
