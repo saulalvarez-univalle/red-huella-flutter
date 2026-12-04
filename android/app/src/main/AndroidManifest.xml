@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Firebase, teselas de OpenStreetMap y Cloudinary necesitan red. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="red_huella"
         android:name="${applicationName}"

@@ -2,51 +2,101 @@
 
 App móvil de adopción responsable de mascotas en Bolivia, construida con
 Flutter a partir del sistema web
-[Red Huella](https://github.com/saulalvarez-univalle/Sistemas-de-Adopciones).
+[Red Huella](https://github.com/saulalvarez-univalle/Sistemas-de-Adopciones)
+(solo como referencia de producto y diseño).
 Proyecto Integrador Final Flutter · Universidad Privada del Valle.
 
 **Integrantes:** Saul Alvarez · Estefania Laredo
 
-| Enlace | Estado |
+| Enlace | |
 |---|---|
 | Repositorio | https://github.com/saulalvarez-univalle/red-huella-flutter |
-| Tablero Trello | _pendiente: se agrega al crear el tablero_ |
+| Tablero Trello | https://trello.com/b/F9d17KYN/red-huella-flutter-sprint-final |
 | Alcance y backlog | [docs/01_alcance_mvp.md](docs/01_alcance_mvp.md) |
+| Informe | [docs/informe.md](docs/informe.md) |
+| Evidencias del recorrido | [docs/evidencias/](docs/evidencias/) |
+| Guion de demo y guía de defensa | [docs/guion_demo.md](docs/guion_demo.md) · [docs/guia_defensa.md](docs/guia_defensa.md) |
 | Registro de uso de IA | [docs/registro_ia.md](docs/registro_ia.md) |
+| Video | _pendiente: lo graban ambos integrantes_ |
 
 ## Funcionalidades (MVP)
 
-Iniciar sesión → consultar mascotas de refugios verificados → ver el refugio
-en un mapa OpenStreetMap → registrar una solicitud de adopción en Firestore →
-guardar favoritos en SQLite → cerrar sesión. Un refugio de demostración
-publica una mascota con foto subida a Cloudinary.
+1. Iniciar sesión o registrarse como adoptante (Firebase Auth).
+2. Consultar mascotas de refugios verificados (Firestore).
+3. Ver el detalle de la mascota y su refugio.
+4. Ver el refugio en un mapa OpenStreetMap con marcador y atribución.
+5. Registrar una solicitud de adopción (Firestore, estado `Pendiente`).
+6. Guardar favoritos en el dispositivo (SQLite) y verlos sin conexión.
+7. Ver mis solicitudes y cerrar sesión.
+8. Rol refugio: publicar una mascota con foto subida a Cloudinary.
 
 ## Tecnologías
 
 | Parte | Tecnología |
 |---|---|
 | App | Flutter 3.50 (Dart 3.14), MVVM con `provider` |
-| Rutas | go_router |
-| Sesión | Firebase Authentication |
-| Nube | Cloud Firestore (proyecto de demostración `redhuella-flutter-demo`) |
+| Rutas | go_router (9 rutas, protegidas con `redirect`) |
+| Sesión | Firebase Authentication (correo y contraseña) |
+| Nube | Cloud Firestore |
 | Local | SQLite con sqflite |
 | Mapas | flutter_map + OpenStreetMap |
 | Fotos | Cloudinary (subida *unsigned*) |
 
-## Ejecutar
+## Ejecutar con los emuladores de Firebase (datos de demostración)
+
+Requisitos: Flutter 3.50+, Node 20+, Java 21 y un emulador Android.
 
 ```bash
-git clone https://github.com/saulalvarez-univalle/red-huella-flutter.git
-cd red-huella-flutter
 flutter pub get
-flutter run
 ```
 
-Requiere Flutter 3.50 o superior y un emulador o dispositivo Android.
+```bash
+npx firebase-tools emulators:start --only auth,firestore --project demo-redhuella-flutter
+```
+
+En otra terminal:
+
+```bash
+node tool/sembrar_demo.mjs
+```
+
+```bash
+flutter run --dart-define=USAR_EMULADORES=true
+```
+
+Cuentas sintéticas: ver [docs/qa/datos_demo.md](docs/qa/datos_demo.md).
+
+### Configuración opcional
+
+Todo se pasa con `--dart-define`; nada va en el repositorio.
+
+| Variable | Uso |
+|---|---|
+| `USAR_EMULADORES` | `true` conecta Auth (9099) y Firestore (8085) en `10.0.2.2` |
+| `FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_SENDER_ID`, `FIREBASE_PROJECT_ID` | Proyecto Firebase real (sin ellos se usa el proyecto de demostración) |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_UPLOAD_PRESET` | Subida de fotos. Sin ellos, publicar muestra "La subida de imágenes a Cloudinary no está configurada." |
+
+## Pruebas
+
+```bash
+flutter analyze
+```
+
+```bash
+flutter test
+```
+
+```bash
+node test/remote/reglas_firestore_test.mjs
+```
+
+Resultado al 04/12/2026: análisis sin problemas, 25/25 pruebas Flutter y
+24/24 pruebas de reglas de Firestore (con los emuladores encendidos).
 
 ## Estructura
 
 ```
+lib/app/                Rutas (go_router) e inyección de dependencias
 lib/core/               Tema y errores
 lib/models/             Modelos de datos
 lib/data/repositories/  Contratos (Repository)
@@ -54,13 +104,23 @@ lib/data/remote/        Firebase y Cloudinary
 lib/data/local/         SQLite
 lib/viewmodels/         ViewModels (ChangeNotifier)
 lib/views/              Pantallas (View)
-lib/widgets/            Piezas reutilizables
-docs/                   Alcance, informe, pruebas y registro de IA
+lib/widgets/            Piezas reutilizables (mapa, foto, estados)
+tool/                   Semilla de datos sintéticos para los emuladores
+docs/                   Alcance, informe, pruebas, evidencias y registro de IA
 entrega/                Material para la entrega en Teams
 ```
 
+## Estado y pendientes
+
+- **Firebase:** la app corre contra los emuladores locales. La cuenta de
+  Google Cloud alcanzó su cuota de proyectos; el proyecto propio se creará
+  cuando se libere cupo.
+- **Cloudinary:** falta crear la cuenta propia del proyecto (RH-08).
+- **Aportes de Estefania:** revisión de UX, ejecución de pruebas y video.
+
 ## Seguridad
 
-El repositorio no contiene contraseñas, tokens ni el API Secret de Cloudinary.
-Las claves web de Firebase y el `cloud_name`/`upload_preset` de Cloudinary son
-públicos por diseño; la seguridad la dan las reglas de Firestore y el preset.
+El repositorio no contiene contraseñas reales, tokens ni el API Secret de
+Cloudinary. La contraseña de `tool/sembrar_demo.mjs` solo existe en los
+emuladores locales. El tráfico HTTP sin cifrar se permite solo en debug y
+solo hacia los emuladores.

@@ -9,7 +9,10 @@ abstract class AuthRepository {
 
   Usuario? get usuarioActual;
 
-  Future<Usuario> iniciarSesion({required String email, required String password});
+  Future<Usuario> iniciarSesion({
+    required String email,
+    required String password,
+  });
 
   /// Crea la cuenta y el documento `users/{uid}` con rol `Adoptante`.
   Future<Usuario> registrarAdoptante({

@@ -7,7 +7,8 @@ Sprint: 02/12/2026 → 09/12/2026 (tres hitos: 02/12, 07/12 y 09/12, 12:00)
 Referencia de producto: el sistema web Red Huella
 (`github.com/saulalvarez-univalle/Sistemas-de-Adopciones`, React + Firebase).
 Esta app **no** reutiliza su proyecto de Firebase ni sus datos: usa un entorno
-de demostración separado (`redhuella-flutter-demo`) con datos sintéticos.
+de demostración separado (emuladores locales, proyecto `demo-redhuella-flutter`)
+con datos sintéticos.
 
 ---
 

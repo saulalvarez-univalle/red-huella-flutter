@@ -20,9 +20,9 @@ class Usuario {
   bool get esRefugio => rol == rolRefugio;
 
   factory Usuario.fromMap(String uid, Map<String, dynamic> m) => Usuario(
-        uid: uid,
-        nombreCompleto: (m['nombreCompleto'] ?? '') as String,
-        email: (m['email'] ?? '') as String,
-        rol: (m['rol'] ?? rolAdoptante) as String,
-      );
+    uid: uid,
+    nombreCompleto: (m['nombreCompleto'] ?? '') as String,
+    email: (m['email'] ?? '') as String,
+    rol: (m['rol'] ?? rolAdoptante) as String,
+  );
 }

@@ -36,22 +36,22 @@ class Mascota {
   bool get disponible => activo && estadoAdopcion == 'Disponible';
 
   factory Mascota.fromMap(String id, Map<String, dynamic> m) => Mascota(
-        id: id,
-        albergueId: (m['albergueId'] ?? '') as String,
-        nombre: (m['nombre'] ?? '') as String,
-        especie: (m['especie'] ?? '') as String,
-        raza: (m['raza'] ?? '') as String,
-        edadAproximada: (m['edadAproximada'] as num?)?.toInt() ?? 0,
-        sexo: (m['sexo'] ?? '') as String,
-        tamano: (m['tamano'] ?? '') as String,
-        descripcion: (m['descripcion'] ?? '') as String,
-        fotosUrls: List<String>.from((m['fotosUrls'] ?? const []) as List),
-        estadoAdopcion: (m['estadoAdopcion'] ?? 'Disponible') as String,
-        activo: m['activo'] != false,
-        fechaRegistro: m['fechaRegistro'] is DateTime
-            ? m['fechaRegistro'] as DateTime
-            : null,
-      );
+    id: id,
+    albergueId: (m['albergueId'] ?? '') as String,
+    nombre: (m['nombre'] ?? '') as String,
+    especie: (m['especie'] ?? '') as String,
+    raza: (m['raza'] ?? '') as String,
+    edadAproximada: (m['edadAproximada'] as num?)?.toInt() ?? 0,
+    sexo: (m['sexo'] ?? '') as String,
+    tamano: (m['tamano'] ?? '') as String,
+    descripcion: (m['descripcion'] ?? '') as String,
+    fotosUrls: List<String>.from((m['fotosUrls'] ?? const []) as List),
+    estadoAdopcion: (m['estadoAdopcion'] ?? 'Disponible') as String,
+    activo: m['activo'] != false,
+    fechaRegistro: m['fechaRegistro'] is DateTime
+        ? m['fechaRegistro'] as DateTime
+        : null,
+  );
 }
 
 /// Datos que llena el refugio al publicar (la foto llega ya subida).

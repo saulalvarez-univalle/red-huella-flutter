@@ -14,6 +14,8 @@ GitHub (`saulalvarez-univalle`). Sus commits llevan la línea
 | 02/12/2026 | Codex (codex-cli 0.167) | Vistas, ViewModels, go_router, SQLite y repositorios de demostración | `feature/mvvm-rutas-sqlite` · [PR #1](https://github.com/saulalvarez-univalle/red-huella-flutter/pull/1) | 9 pantallas, 7/7 pruebas. Su sandbox no podía escribir en Git: los commits los registró el integrador con `Co-Authored-By: Codex` |
 | 02/12/2026 | Gemini en Antigravity (agy) | Firebase Auth/Firestore, mapa OSM, Cloudinary, reglas, semilla y plan de pruebas | `feature/firebase-mapa-cloudinary` · [PR #2](https://github.com/saulalvarez-univalle/red-huella-flutter/pull/2) | 17/17 pruebas Flutter y 24/24 de reglas en emulador. Commits propios con `Co-Authored-By: Gemini` |
 | 02/12/2026 | Claude Code (Opus) | Revisión del PR #2: se quitaron los valores de Cloudinary del sistema original | `feature/firebase-mapa-cloudinary` | La cuenta Cloudinary será propia del proyecto |
+| 04/12/2026 | Claude Code (Opus) | Integración de ambas ramas, `main.dart` con repositorios reales, mapa en su ruta, prueba en emulador Android | `integracion` (16caf30, 16e8c5a) | 25/25 pruebas Flutter, 24/24 de reglas, 15 capturas en `docs/evidencias/`; corrigió HTTP sin cifrar en debug y el permiso `INTERNET` |
+| 04/12/2026 | Claude Code (Opus) | README, informe, guion de demo, guía de defensa y paquetes de las Tareas 2 y 3 | `integracion` | Borradores; los aportes de Estefania quedan marcados como pendientes |
 
 ## Bloqueos de infraestructura
 

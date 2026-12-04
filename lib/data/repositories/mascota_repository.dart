@@ -11,5 +11,8 @@ abstract class MascotaRepository {
 
   /// Publica una mascota en el refugio del usuario con rol refugio.
   /// Devuelve el id del documento creado.
-  Future<String> publicar({required String albergueId, required NuevaMascota datos});
+  Future<String> publicar({
+    required String albergueId,
+    required NuevaMascota datos,
+  });
 }

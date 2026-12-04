@@ -33,16 +33,16 @@ class Refugio {
   bool get esVisible => estadoVerificacion == 'Verificado' && activo;
 
   factory Refugio.fromMap(String id, Map<String, dynamic> m) => Refugio(
-        id: id,
-        userId: (m['userId'] ?? '') as String,
-        nombreRefugio: (m['nombreRefugio'] ?? '') as String,
-        descripcion: (m['descripcion'] ?? '') as String,
-        direccion: (m['direccion'] ?? '') as String,
-        telefonoContacto: (m['telefonoContacto'] ?? '') as String,
-        departamentoId: (m['departamentoId'] ?? '') as String,
-        latitud: (m['latitud'] as num?)?.toDouble() ?? 0,
-        longitud: (m['longitud'] as num?)?.toDouble() ?? 0,
-        estadoVerificacion: (m['estadoVerificacion'] ?? '') as String,
-        activo: m['activo'] != false,
-      );
+    id: id,
+    userId: (m['userId'] ?? '') as String,
+    nombreRefugio: (m['nombreRefugio'] ?? '') as String,
+    descripcion: (m['descripcion'] ?? '') as String,
+    direccion: (m['direccion'] ?? '') as String,
+    telefonoContacto: (m['telefonoContacto'] ?? '') as String,
+    departamentoId: (m['departamentoId'] ?? '') as String,
+    latitud: (m['latitud'] as num?)?.toDouble() ?? 0,
+    longitud: (m['longitud'] as num?)?.toDouble() ?? 0,
+    estadoVerificacion: (m['estadoVerificacion'] ?? '') as String,
+    activo: m['activo'] != false,
+  );
 }
