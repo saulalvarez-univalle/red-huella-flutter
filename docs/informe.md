@@ -63,8 +63,8 @@ Automatizadas (04/12/2026): `flutter analyze` sin problemas; `flutter test`
 25/25 (ViewModels, rutas protegidas, SQLite, errores de Firebase, mapa y
 Cloudinary con cliente simulado); reglas de Firestore 24/24.
 
-Pruebas funcionales en el emulador Android contra Firebase local (capturas en
-`docs/evidencias/`):
+Pruebas funcionales en el emulador Android contra Firebase local (capturas y
+video del recorrido en `docs/evidencias/`):
 
 | # | Caso | Pasos | Resultado esperado | Resultado obtenido |
 |---|---|---|---|---|

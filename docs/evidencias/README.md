@@ -26,6 +26,14 @@ Comando: `flutter run --dart-define=USAR_EMULADORES=true`
 | 14 | `14_publicar.png` | Rol refugio: formulario de publicar mascota con foto | OK |
 | 15 | `15_cloudinary_sin_configurar.png` | Publicar sin cuenta Cloudinary configurada | Error claro; pendiente la cuenta propia (RH-08) |
 
+## Video del recorrido
+
+`demo_recorrido.mp4` (1 min 44 s, grabado el 04/12/2026 con la grabación de
+pantalla de Android, sin voz): inicio de sesión → catálogo → detalle de Canela
+→ guardar en favoritos → mapa OSM → solicitud con validaciones → Mis
+solicitudes → Favoritos → cerrar sesión. Es una evidencia técnica; el video
+con ambos integrantes se graba aparte (`docs/guion_demo.md`).
+
 ## Hallazgos corregidos durante la prueba
 
 - Android bloqueaba HTTP sin cifrar hacia `10.0.2.2`, por lo que Auth fallaba
