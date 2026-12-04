@@ -1,0 +1,34 @@
+# Tarea 3 · Entrega final (09/12/2026, 12:00)
+
+Paquete para publicar en Teams. La publicación la hace un integrante.
+
+## Lista de requisitos de la consigna
+
+| Requisito | Dónde | Estado |
+|---|---|---|
+| MVVM + go_router (4+ pantallas) | `lib/viewmodels`, `lib/views`, `lib/app/router.dart` (9 rutas) | Hecho |
+| SQLite con lectura y escritura | `lib/data/local/` · favoritos | Hecho, probado en emulador |
+| Firestore con lectura y escritura | catálogo, solicitudes, publicar | Hecho, probado en emulador |
+| Firebase Auth + función protegida | `redirect`; `/publicar` solo refugio | Hecho |
+| flutter_map/OSM con marcador y atribución | `lib/widgets/mapa_refugio.dart` | Hecho |
+| Cloudinary sin secretos | `lib/data/remote/imagen_repository_cloudinary.dart` | Implementado; falta la cuenta propia |
+| async/await, carga, validaciones y errores | `ScreenModel`, `ScreenState`, `form_fields.dart` | Hecho |
+| Git, GitHub y Trello | repositorio, PR, tablero | Hecho |
+| README | `README.md` | Hecho |
+| Informe (máx. 3 páginas) | `docs/informe.md` | Borrador; completar aportes de Estefania |
+| 3 pruebas con resultados | `docs/informe.md` §4, `docs/evidencias/` | Hechas por el integrador; falta la ejecución de Estefania |
+| Video con ambos integrantes | `docs/guion_demo.md` | Pendiente (humano) |
+
+## Enlaces para Teams
+
+- Repositorio: https://github.com/saulalvarez-univalle/red-huella-flutter
+- Tablero: https://trello.com/b/F9d17KYN/red-huella-flutter-sprint-final
+- Informe: https://github.com/saulalvarez-univalle/red-huella-flutter/blob/main/docs/informe.md
+- Video: _pendiente_
+
+## Pendiente antes de publicar
+
+- [ ] Video grabado por ambos (guion en `docs/guion_demo.md`).
+- [ ] Estefania: ejecutar los 3 casos, registrar la revisión de UX y su aporte en el informe.
+- [ ] Cuenta Cloudinary propia y prueba de punta a punta de publicar con foto.
+- [ ] Ensayar la defensa con `docs/guia_defensa.md`.
