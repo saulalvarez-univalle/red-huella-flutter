@@ -11,7 +11,7 @@ Paquete para publicar en Teams. La publicación la hace un integrante.
 | Firestore con lectura y escritura | catálogo, solicitudes, publicar | Hecho, probado en emulador |
 | Firebase Auth + función protegida | `redirect`; `/publicar` solo refugio | Hecho |
 | flutter_map/OSM con marcador y atribución | `lib/widgets/mapa_refugio.dart` | Hecho |
-| Cloudinary sin secretos | `lib/data/remote/imagen_repository_cloudinary.dart` | Implementado; falta la cuenta propia |
+| Cloudinary sin secretos | `lib/data/remote/imagen_repository_cloudinary.dart`, preset `redhuella_flutter` | Hecho, probado en emulador (capturas 16–18) |
 | async/await, carga, validaciones y errores | `ScreenModel`, `ScreenState`, `form_fields.dart` | Hecho |
 | Git, GitHub y Trello | repositorio, PR, tablero | Hecho |
 | README | `README.md` | Hecho |
@@ -36,5 +36,5 @@ Paquete para publicar en Teams. La publicación la hace un integrante.
 
 - [ ] Video grabado por ambos (guion en `docs/guion_demo.md`).
 - [ ] Estefania: ejecutar los 3 casos, registrar la revisión de UX y su aporte en el informe.
-- [ ] Cuenta Cloudinary propia y prueba de punta a punta de publicar con foto.
+- [x] Cloudinary: preset propio y publicación con foto probada (06/12).
 - [ ] Ensayar la defensa con `docs/guia_defensa.md`.

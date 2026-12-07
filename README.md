@@ -61,7 +61,7 @@ node tool/sembrar_demo.mjs
 ```
 
 ```bash
-flutter run --dart-define=USAR_EMULADORES=true
+flutter run --dart-define=USAR_EMULADORES=true --dart-define=CLOUDINARY_CLOUD_NAME=advd7nre --dart-define=CLOUDINARY_UPLOAD_PRESET=redhuella_flutter
 ```
 
 Cuentas sintéticas: ver [docs/qa/datos_demo.md](docs/qa/datos_demo.md).
@@ -74,7 +74,7 @@ Todo se pasa con `--dart-define`; nada va en el repositorio.
 |---|---|
 | `USAR_EMULADORES` | `true` conecta Auth (9099) y Firestore (8085) en `10.0.2.2` |
 | `FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_SENDER_ID`, `FIREBASE_PROJECT_ID` | Proyecto Firebase real (sin ellos se usa el proyecto de demostración) |
-| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_UPLOAD_PRESET` | Subida de fotos. Sin ellos, publicar muestra "La subida de imágenes a Cloudinary no está configurada." |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_UPLOAD_PRESET` | Subida de fotos (demo: `advd7nre` y `redhuella_flutter`). Sin ellos, publicar muestra "La subida de imágenes a Cloudinary no está configurada." |
 
 ## Pruebas
 
@@ -115,7 +115,7 @@ entrega/                Material para la entrega en Teams
 - **Firebase:** la app corre contra los emuladores locales. La cuenta de
   Google Cloud alcanzó su cuota de proyectos; el proyecto propio se creará
   cuando se libere cupo.
-- **Cloudinary:** falta crear la cuenta propia del proyecto (RH-08).
+- **Cloudinary:** preset *unsigned* exclusivo `redhuella_flutter` con carpeta propia, probado desde la app el 06/12. El plan gratuito permite un solo entorno, así que comparte la cuenta `advd7nre` con otro proyecto del integrador (no con Red Huella web).
 - **Aportes de Estefania:** revisión de UX, ejecución de pruebas y video.
 
 ## Seguridad

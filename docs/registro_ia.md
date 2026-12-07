@@ -17,13 +17,16 @@ GitHub (`saulalvarez-univalle`). Sus commits llevan la línea
 | 04/12/2026 | Claude Code (Opus) | Integración de ambas ramas, `main.dart` con repositorios reales, mapa en su ruta, prueba en emulador Android | `integracion` (16caf30, 16e8c5a) | 25/25 pruebas Flutter, 24/24 de reglas, 15 capturas en `docs/evidencias/`; corrigió HTTP sin cifrar en debug y el permiso `INTERNET` |
 | 04/12/2026 | Claude Code (Opus) | README, informe, guion de demo, guía de defensa y paquetes de las Tareas 2 y 3 | `integracion` | Borradores; los aportes de Estefania quedan marcados como pendientes |
 
+| 06/12/2026 | Claude Code (Opus) | Preset *unsigned* `redhuella_flutter` en Cloudinary (autorizado por Saul) y prueba de publicar con foto en el emulador | `cloudinary-propio` | Foto en `res.cloudinary.com`, capturas 16–18 |
+
 ## Bloqueos de infraestructura
 
 - **Proyecto Firebase propio:** `firebase projects:create` falla porque se agotó la
   cuota de proyectos de Google Cloud de la cuenta. Se cerró un proyecto antiguo
   (autorizado por Saul), pero los proyectos cerrados siguen contando unos 30 días.
   Mientras tanto se desarrolla con emuladores (`demo-redhuella-flutter`).
-- **Cloudinary propio:** falta iniciar sesión o crear la cuenta (lo hace Saul).
+- **Cloudinary:** el plan gratuito de Saul permite un solo entorno (`advd7nre`). Se creó un preset y una carpeta exclusivos para este proyecto.
+- **Estefania:** colaboradora del repositorio (`EstefaniaLaredo`) desde el 06/12; creará el proyecto Firebase con su cuenta.
 
 ## Aportes humanos pendientes
 
