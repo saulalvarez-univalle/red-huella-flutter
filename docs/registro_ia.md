@@ -30,7 +30,6 @@ GitHub (`saulalvarez-univalle`). Sus commits llevan la línea
 
 ## Aportes humanos pendientes
 
-- **Estefania Laredo:** usuario de GitHub, invitación como colaboradora,
-  primer commit propio, revisión de UX y ejecución de pruebas. Pendiente.
+- **Estefania Laredo:** colaboradora (`EstefaniaLaredo`); revisión de UX con commits propios y PR #7, fusionado el 07/12. Pendiente: ejecución de pruebas, proyecto Firebase y video.
 - **Saul Alvarez:** confirmar la distribución, revisar y aprobar los PR, grabar
   el video con Estefania.
