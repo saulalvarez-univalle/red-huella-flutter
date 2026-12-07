@@ -87,7 +87,7 @@ _Ejecución de los casos por Estefania Laredo: pendiente (RH-12)._
 | Integrante | Aporte |
 |---|---|
 | Saul Alvarez | Coordinación, tablero, alcance, integración de ramas y PR, pruebas en emulador, documentación |
-| Estefania Laredo | Revisión de UX, ejecución de pruebas funcionales y video — _pendiente de registrar_ |
+| Estefania Laredo | Revisión de UX desde su cuenta (`docs/qa/revision_ux.md`, PR #7); ejecución de pruebas y video — _pendiente_ |
 
 Uso de IA (permitido por la consigna): Claude Code, Codex y Gemini trabajaron
 desde la cuenta de Saul, en ramas separadas y con la línea `Co-Authored-By`
