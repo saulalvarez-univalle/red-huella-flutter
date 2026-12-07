@@ -55,9 +55,11 @@ contra el emulador.
 `red_huella.db`. Guarda nombre, especie, foto y refugio para mostrarlos sin
 conexión. Cada usuario ve solo sus favoritos.
 
-**Cloudinary (archivos).** Subida *unsigned* con `cloud_name` y
-`upload_preset` pasados por `--dart-define`; el API Secret nunca está en el
+**Cloudinary (archivos).** Subida *unsigned* con el preset exclusivo
+`redhuella_flutter` (carpeta `redhuella-flutter-demo`); `cloud_name` y
+`upload_preset` se pasan por `--dart-define` y el API Secret nunca está en el
 repositorio ni en la app. La URL devuelta se guarda en `mascotas.fotosUrls`.
+Probado el 06/12: el refugio publicó a Toby con foto y apareció en el catálogo.
 
 ## 4. Pruebas
 
@@ -96,6 +98,6 @@ en sus commits. El detalle está en `docs/registro_ia.md`.
 - Firebase corre en emuladores locales: la cuenta de Google Cloud alcanzó su
   cuota de proyectos. El cambio a un proyecto real solo requiere los
   `--dart-define` de Firebase.
-- La subida a Cloudinary está implementada y probada con un cliente simulado;
-  falta la cuenta propia para probarla de punta a punta.
+- Cloudinary usa el plan gratuito, que permite un solo entorno: el preset y la
+  carpeta son exclusivos del proyecto, pero la cuenta es compartida.
 - Fuera de alcance: administración, seguimiento posadopción y notificaciones.

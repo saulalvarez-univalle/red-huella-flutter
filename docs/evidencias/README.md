@@ -24,7 +24,10 @@ Comando: `flutter run --dart-define=USAR_EMULADORES=true`
 | 12 | `12_favoritos_sqlite.png` | Favorito visible después de cerrar y abrir la app | Persiste en `red_huella.db` |
 | 13 | `13_sesion_cerrada.png` | Cerrar sesión vuelve a `/login` | OK |
 | 14 | `14_publicar.png` | Rol refugio: formulario de publicar mascota con foto | OK |
-| 15 | `15_cloudinary_sin_configurar.png` | Publicar sin cuenta Cloudinary configurada | Error claro; pendiente la cuenta propia (RH-08) |
+| 15 | `15_cloudinary_sin_configurar.png` | Publicar sin Cloudinary configurado | Error claro: "La subida de imágenes a Cloudinary no está configurada." |
+| 16 | `16_publicar_con_foto.png` | Rol refugio: formulario completo con foto elegida de la galería (06/12) | OK |
+| 17 | `17_publicacion_cloudinary.png` | Toby aparece primero en el catálogo con su foto | Foto subida a `res.cloudinary.com/advd7nre/.../redhuella-flutter-demo/`; URL guardada en `mascotas.fotosUrls` |
+| 18 | `18_detalle_foto_cloudinary.png` | Detalle de Toby con la foto de Cloudinary | OK |
 
 ## Video del recorrido
 
