@@ -11,7 +11,7 @@ debe poder abrir el archivo y explicarlo con sus palabras.
 | ¿Cómo protegen las rutas? | `redirect` de go_router: sin sesión → `/login`; `/publicar` solo para el rol refugio; `refreshListenable` reacciona al cambio de sesión | `lib/app/router.dart` |
 | ¿Dónde se escribe en Firestore? | `SolicitudRepositoryFirebase.crear` y `MascotaRepositoryFirebase.publicar` | `lib/data/remote/` |
 | ¿Qué impide que alguien cree solicitudes ajenas? | Las reglas: `adoptanteUserId == request.auth.uid`, estado `Pendiente`, `albergueId` igual al de la mascota | `firestore.rules` |
-| ¿Por qué emuladores y no un proyecto real? | La cuenta alcanzó la cuota de proyectos; el código cambia de entorno solo con `--dart-define` | `lib/data/remote/firebase_config.dart` |
+| ¿Dónde está la base de datos? | Proyecto Firebase real `red-huella-flutter` (lo creó Estefania; Saul es propietario). Los emuladores se usan para probar reglas sin tocar datos reales; el entorno cambia solo con `--dart-define` | `lib/data/remote/firebase_config.dart`, `firestore.rules` |
 | ¿Cómo evitan exponer secretos en Cloudinary? | Subida *unsigned*: solo `cloud_name` y `upload_preset` (públicos); el API Secret no existe en la app | `lib/data/remote/imagen_repository_cloudinary.dart` |
 | ¿Qué falló al probar en Android? | HTTP sin cifrar bloqueado hacia el emulador y falta del permiso `INTERNET`; se corrigió solo en debug | `android/app/src/debug/` |
 

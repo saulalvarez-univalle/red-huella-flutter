@@ -8,7 +8,7 @@ Paquete para publicar en Teams. La publicación la hace un integrante.
 |---|---|---|
 | MVVM + go_router (4+ pantallas) | `lib/viewmodels`, `lib/views`, `lib/app/router.dart` (9 rutas) | Hecho |
 | SQLite con lectura y escritura | `lib/data/local/` · favoritos | Hecho, probado en emulador |
-| Firestore con lectura y escritura | catálogo, solicitudes, publicar | Hecho, probado en emulador |
+| Firestore con lectura y escritura | catálogo, solicitudes, publicar | Hecho, probado en el proyecto real `red-huella-flutter` (capturas 19–20) |
 | Firebase Auth + función protegida | `redirect`; `/publicar` solo refugio | Hecho |
 | flutter_map/OSM con marcador y atribución | `lib/widgets/mapa_refugio.dart` | Hecho |
 | Cloudinary sin secretos | `lib/data/remote/imagen_repository_cloudinary.dart`, preset `redhuella_flutter` | Hecho, probado en emulador (capturas 16–18) |

@@ -1,4 +1,13 @@
-# Datos sintéticos de demostración (emuladores Firebase)
+# Datos sintéticos de demostración
+
+Los mismos datos existen en dos entornos:
+
+- **Proyecto real `red-huella-flutter`**: cargados con `node tool/sembrar_nube.mjs`.
+  Mismos correos que abajo; la contraseña es distinta y se comparte entre los
+  integrantes por fuera del repositorio (está en el `.env` local de Saul).
+- **Emuladores locales**: lo que describe el resto de este archivo.
+
+## Emuladores Firebase
 
 Este entorno usa exclusivamente los **emuladores locales de Firebase** con el
 identificador de proyecto `demo-redhuella-flutter` (Auth en puerto `9099`,

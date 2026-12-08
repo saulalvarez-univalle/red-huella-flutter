@@ -49,7 +49,8 @@ conexión, permiso denegado, solicitud duplicada o Cloudinary sin configurar.
 leer; una solicitud solo la crea su adoptante, con estado `Pendiente` y el
 refugio de la mascota; cada adoptante lee solo sus solicitudes; solo el dueño
 de un refugio verificado publica mascotas en él. Se prueban con 24 casos
-contra el emulador.
+contra el emulador y están desplegadas en el proyecto real `red-huella-flutter`
+(Firestore en `nam5`, Auth con correo y contraseña).
 
 **SQLite (local).** Tabla `favoritos` con clave `(user_id, mascota_id)`, en
 `red_huella.db`. Guarda nombre, especie, foto y refugio para mostrarlos sin
@@ -76,6 +77,10 @@ video del recorrido en `docs/evidencias/`):
 | 2 | Solicitud de adopción y duplicado | Detalle de Luna → Solicitar → formulario válido → Enviar; repetir | Documento `Pendiente` en Firestore; el segundo intento se rechaza | Documento creado en `solicitudes_adopcion`; "Ya tienes una solicitud activa para esta mascota." (capturas 10 y 11) |
 | 3 | Favorito persiste tras reiniciar | Guardar Luna en favoritos → cerrar la app → abrir Favoritos | Luna sigue en la lista | Luna aparece; la base `red_huella.db` existe en el dispositivo (captura 12) |
 
+El 07/12 se repitió el recorrido contra el proyecto Firebase real: inicio de
+sesión, catálogo leído de la nube y solicitud de Luna guardada como
+`Pendiente` en `solicitudes_adopcion` (capturas 19 y 20).
+
 Durante la prueba se encontraron y corrigieron dos fallas: Android bloqueaba
 HTTP sin cifrar hacia el emulador de Firebase (se permitió solo en debug) y
 faltaba el permiso `INTERNET` en el manifiesto principal.
@@ -95,9 +100,8 @@ en sus commits. El detalle está en `docs/registro_ia.md`.
 
 ## 6. Limitaciones y próximos pasos
 
-- Firebase corre en emuladores locales: la cuenta de Google Cloud alcanzó su
-  cuota de proyectos. El cambio a un proyecto real solo requiere los
-  `--dart-define` de Firebase.
+- El proyecto Firebase lo creó Estefania con su cuenta porque la de Saul
+  alcanzó la cuota de proyectos; Saul es propietario y despliega reglas.
 - Cloudinary usa el plan gratuito, que permite un solo entorno: el preset y la
   carpeta son exclusivos del proyecto, pero la cuenta es compartida.
 - Fuera de alcance: administración, seguimiento posadopción y notificaciones.

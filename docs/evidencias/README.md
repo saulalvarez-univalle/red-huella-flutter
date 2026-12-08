@@ -28,6 +28,8 @@ Comando: `flutter run --dart-define=USAR_EMULADORES=true`
 | 16 | `16_publicar_con_foto.png` | Rol refugio: formulario completo con foto elegida de la galería (06/12) | OK |
 | 17 | `17_publicacion_cloudinary.png` | Toby aparece primero en el catálogo con su foto | Foto subida a `res.cloudinary.com/advd7nre/.../redhuella-flutter-demo/`; URL guardada en `mascotas.fotosUrls` |
 | 18 | `18_detalle_foto_cloudinary.png` | Detalle de Toby con la foto de Cloudinary | OK |
+| 19 | `19_nube_catalogo.png` | **Proyecto Firebase real** (07/12): inicio de sesión con Firebase Auth y catálogo leído de Firestore en la nube | 6 mascotas de 3 refugios verificados |
+| 20 | `20_nube_solicitud.png` | **Proyecto Firebase real**: solicitud de Luna enviada | Documento `Pendiente` verificado en `solicitudes_adopcion` de `red-huella-flutter` |
 
 ## Video del recorrido
 
@@ -44,5 +46,7 @@ con ambos integrantes se graba aparte (`docs/guion_demo.md`).
   debug** y solo para los hosts de los emuladores.
 - El manifiesto principal no declaraba el permiso `INTERNET`; sin él, la
   versión release no podría conectarse a Firebase, OSM ni Cloudinary.
+
+Las capturas 01–18 usan los emuladores locales; 19 y 20, el proyecto Firebase real.
 
 Estas pruebas no reemplazan las pruebas funcionales que hará Estefania (RH-12).

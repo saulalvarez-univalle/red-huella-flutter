@@ -65,7 +65,7 @@ function aValorFirestore(valor) {
   return { stringValue: String(valor) };
 }
 
-function aCamposFirestore(objeto) {
+export function aCamposFirestore(objeto) {
   const campos = {};
   for (const [clave, valor] of Object.entries(objeto)) {
     campos[clave] = aValorFirestore(valor);
@@ -139,17 +139,36 @@ export async function sembrarDemo() {
   for (const [alias, cuenta] of Object.entries(CUENTAS_DEMO)) {
     const uid = await crearCuentaAuth(cuenta.email);
     uids[alias] = uid;
-
-    await escribirDocumento("users", uid, {
-      uid,
-      nombreCompleto: cuenta.nombreCompleto,
-      email: cuenta.email,
-      rol: cuenta.rol,
-      estadoCuenta: "Activo",
-      fechaRegistro: ahora,
-    });
+    await escribirDocumento("users", uid, perfilDemo(uid, cuenta, ahora));
   }
 
+  const { refugios, mascotas } = catalogoDemo(uids, ahora);
+  for (const { id, ...datos } of refugios) {
+    await escribirDocumento("albergues", id, datos);
+  }
+  for (const { id, ...datos } of mascotas) {
+    await escribirDocumento("mascotas", id, datos);
+  }
+
+  return { uids, refugios: refugios.length, mascotas: mascotas.length };
+}
+
+// Perfil de Firestore de una cuenta de demostración.
+export function perfilDemo(uid, cuenta, ahora) {
+  return {
+    uid,
+    nombreCompleto: cuenta.nombreCompleto,
+    email: cuenta.email,
+    rol: cuenta.rol,
+    estadoCuenta: "Activo",
+    fechaRegistro: ahora,
+  };
+}
+
+// Refugios y mascotas sintéticos. Los usan la semilla de los emuladores y la
+// del proyecto en la nube (tool/sembrar_nube.mjs), para que ambos entornos
+// muestren lo mismo.
+export function catalogoDemo(uids, ahora) {
   // 3 refugios verificados en Cochabamba, La Paz y Santa Cruz.
   const refugios = [
     {
@@ -195,10 +214,6 @@ export async function sembrarDemo() {
       activo: true,
     },
   ];
-
-  for (const { id, ...datos } of refugios) {
-    await escribirDocumento("albergues", id, datos);
-  }
 
   // 6 mascotas con fotos públicas de ejemplo (2 por refugio).
   const mascotas = [
@@ -312,11 +327,7 @@ export async function sembrarDemo() {
     },
   ];
 
-  for (const { id, ...datos } of mascotas) {
-    await escribirDocumento("mascotas", id, datos);
-  }
-
-  return { uids, refugios: refugios.length, mascotas: mascotas.length };
+  return { refugios, mascotas };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

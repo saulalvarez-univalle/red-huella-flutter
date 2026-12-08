@@ -24,12 +24,18 @@ GitHub (`saulalvarez-univalle`). Sus commits llevan la línea
 - **Proyecto Firebase propio:** `firebase projects:create` falla porque se agotó la
   cuota de proyectos de Google Cloud de la cuenta. Se cerró un proyecto antiguo
   (autorizado por Saul), pero los proyectos cerrados siguen contando unos 30 días.
-  Mientras tanto se desarrolla con emuladores (`demo-redhuella-flutter`).
+  Mientras tanto se desarrolló con emuladores (`demo-redhuella-flutter`).
+  **Resuelto el 07/12:** Estefania creó `red-huella-flutter` con su cuenta y
+  agregó a Saul como propietario. Claude Code, desde la sesión de Saul,
+  activó Auth con correo/contraseña en la consola, desplegó reglas e índices,
+  registró la app Android, sembró datos sintéticos (`tool/sembrar_nube.mjs`,
+  sin cuentas de servicio) y probó inicio de sesión, catálogo y solicitud
+  contra la nube (capturas 19 y 20).
 - **Cloudinary:** el plan gratuito de Saul permite un solo entorno (`advd7nre`). Se creó un preset y una carpeta exclusivos para este proyecto.
-- **Estefania:** colaboradora del repositorio (`EstefaniaLaredo`) desde el 06/12; creará el proyecto Firebase con su cuenta.
+- **Estefania:** colaboradora del repositorio (`EstefaniaLaredo`) desde el 06/12; creó el proyecto Firebase `red-huella-flutter` el 07/12.
 
 ## Aportes humanos pendientes
 
-- **Estefania Laredo:** colaboradora (`EstefaniaLaredo`); revisión de UX con commits propios y PR #7, fusionado el 07/12. Pendiente: ejecución de pruebas, proyecto Firebase y video.
+- **Estefania Laredo:** colaboradora (`EstefaniaLaredo`); revisión de UX con commits propios y PR #7, fusionado el 07/12. Creó el proyecto Firebase (07/12). Pendiente: ejecución de pruebas (desde el APK en su celular) y video.
 - **Saul Alvarez:** confirmar la distribución, revisar y aprobar los PR, grabar
   el video con Estefania.

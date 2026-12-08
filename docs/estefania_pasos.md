@@ -1,74 +1,50 @@
 # Pasos para Estefania Laredo
 
-Tu parte del proyecto, en el orden en que conviene hacerla. Todo con **tu
-propia cuenta**: así queda registrado como aporte tuyo en GitHub y Firebase.
+Tu parte del proyecto. No necesitas instalar nada en tu laptop: todo se hace
+desde el navegador (GitHub y Trello) y, para las pruebas, desde el celular.
 
-## 1. Proyecto Firebase (10 minutos)
+## 1. Proyecto Firebase — hecho (07/12)
 
-La cuenta de Saul alcanzó el límite de proyectos de Google Cloud, así que el
-proyecto del equipo lo creas tú.
+Creaste `red-huella-flutter` y agregaste a Saul como propietario. Saul
+activó Auth, desplegó las reglas, registró la app Android y cargó los datos de
+demostración.
 
-1. Entra a https://console.firebase.google.com con tu cuenta de Google.
-2. **Crear un proyecto** → nombre `Red Huella Flutter` → puedes desactivar
-   Google Analytics → **Crear proyecto**.
-3. En el proyecto: ⚙️ **Configuración del proyecto** → **Usuarios y permisos**
-   → **Agregar miembro** → el correo de Saul → rol **Propietario**.
-4. En el menú **Authentication** → **Comenzar** → **Correo electrónico/contraseña**
-   → **Habilitar** → **Guardar**.
-5. Envía a Saul el **ID del proyecto** (aparece en Configuración del proyecto,
-   por ejemplo `red-huella-flutter-1a2b3`).
+## 2. Pruebas desde el celular (RH-12)
 
-Saul (con Claude) se encarga del resto: crear Firestore, cargar las reglas,
-registrar la app Android y sembrar los datos de demostración.
+1. Instala el APK que te pasa Saul por Teams (`red-huella.apk`) en tu celular
+   Android. Si no tienes Android, háganlas juntos en clase con el celular o la
+   laptop de Saul: tú manejas la app y anotas.
+2. Entra con la cuenta de adoptante de demostración (Saul te pasa la
+   contraseña por Teams; no la escribas en el repositorio).
+3. Repite los 3 casos de `docs/informe.md` §4 y toma capturas de pantalla:
+   - contraseña incorrecta → mensaje claro;
+   - solicitud de adopción y repetirla → la segunda se rechaza;
+   - guardar un favorito, cerrar la app y abrirla → sigue ahí.
 
-## 2. GitHub (15 minutos)
+## 3. Tus commits desde la web de GitHub
 
-1. Si no tienes cuenta, créala en https://github.com/signup y envía tu
-   usuario a Saul para que te invite como colaboradora.
-2. Acepta la invitación (te llega al correo).
-3. Clona el repositorio y crea tu rama:
+En https://github.com/saulalvarez-univalle/red-huella-flutter:
 
-```bash
-git clone https://github.com/saulalvarez-univalle/red-huella-flutter.git
-```
+1. **Add file → Create new file** → nombre
+   `docs/qa/resultados_estefania.md` → pega la plantilla que te pasó Saul con
+   tus resultados reales.
+2. Abajo elige **Create a new branch for this commit and start a pull
+   request**, nombre `estefania/resultados-pruebas` → **Propose changes**.
+3. En esa misma rama: **Add file → Upload files** → sube tus capturas a
+   `docs/evidencias/estefania/`.
+4. Edita `docs/informe.md` (lápiz ✏️, en tu rama): completa tu fila en
+   "Aportes del equipo" y borra la línea
+   "_Ejecución de los casos por Estefania Laredo: pendiente (RH-12)._".
+5. Crea `docs/qa/respuestas_defensa_estefania.md` con tus respuestas (plantilla
+   de Saul) y, en `docs/guia_defensa.md`, completa la fila "¿Qué cambiarían de
+   la interfaz?" con lo que pusiste en tu revisión de UX.
+6. **Create pull request**. Saul lo revisa y lo fusiona.
 
-```bash
-cd red-huella-flutter
-```
+## 4. Trello
 
-```bash
-git switch -c estefania/pruebas-ux
-```
+Mueve RH-12 a **En revisión** y pega el enlace de tu PR en un comentario.
 
-## 3. Tu aporte: pruebas y revisión de UX (RH-11 y RH-12)
-
-1. Instala la app en el emulador (ver `README.md`, sección Ejecutar) y repite
-   los 3 casos de `docs/informe.md` §4. Anota tus resultados reales en
-   `docs/qa/resultados_estefania.md` (fecha, paso, resultado, captura).
-2. Revisa la interfaz y anota tus observaciones en `docs/qa/revision_ux.md`:
-   qué se entiende bien, qué confunde y qué cambiarías.
-3. En `docs/informe.md`, completa tu fila de la tabla "Aportes del equipo" y
-   quita la línea "_Ejecución de los casos por Estefania Laredo: pendiente_".
-4. Sube tus cambios y abre tu Pull Request:
-
-```bash
-git add docs
-```
-
-```bash
-git commit -m "docs: resultados de pruebas y revisión de UX"
-```
-
-```bash
-git push -u origin estefania/pruebas-ux
-```
-
-Luego en GitHub: **Compare & pull request** → base `main` → **Create pull
-request**. Saul lo revisa y lo fusiona.
-
-5. En Trello, mueve RH-11 y RH-12 a **En revisión** con el enlace a tu PR.
-
-## 4. Video (con Saul)
+## 5. Video (con Saul, RH-14)
 
 Grábenlo juntos siguiendo `docs/guion_demo.md`. Cada uno explica su parte con
-su voz. Prepara las respuestas de tu columna en `docs/guia_defensa.md`.
+su voz.
