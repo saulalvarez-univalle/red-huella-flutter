@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../viewmodels/favorites_model.dart';
 import '../widgets/pet_photo.dart';
+import '../widgets/empty_state.dart';
 import '../widgets/screen_state.dart';
 
 class FavoritesView extends StatelessWidget {
@@ -23,7 +24,12 @@ class FavoritesView extends StatelessWidget {
             if (!model.loading &&
                 model.error == null &&
                 model.favorites.isEmpty)
-              const ListTile(title: Text('Todavía no guardaste favoritos.')),
+              const EmptyState(
+                icon: Icons.favorite_border,
+                title: 'Todavía no guardaste favoritos.',
+                hint: 'Abre una mascota y toca "Guardar en favoritos" para '
+                    'verla aquí, incluso sin conexión.',
+              ),
             for (final favorite in model.favorites)
               ListTile(
                 leading: SizedBox.square(

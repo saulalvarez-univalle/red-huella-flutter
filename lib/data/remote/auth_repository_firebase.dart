@@ -134,6 +134,18 @@ class AuthRepositoryFirebase implements AuthRepository {
   }
 
   @override
+  Future<void> enviarRecuperacion(String email) async {
+    try {
+      await _auth.sendPasswordResetEmail(email: email.trim());
+    } catch (error) {
+      throw traducirErrorFirebase(
+        error,
+        mensajePorDefecto: 'No se pudo enviar el correo de recuperación.',
+      );
+    }
+  }
+
+  @override
   Future<void> cerrarSesion() async {
     try {
       await _auth.signOut();

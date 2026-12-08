@@ -30,6 +30,9 @@ Comando: `flutter run --dart-define=USAR_EMULADORES=true`
 | 18 | `18_detalle_foto_cloudinary.png` | Detalle de Toby con la foto de Cloudinary | OK |
 | 19 | `19_nube_catalogo.png` | **Proyecto Firebase real** (07/12): inicio de sesión con Firebase Auth y catálogo leído de Firestore en la nube | 6 mascotas de 3 refugios verificados |
 | 20 | `20_nube_solicitud.png` | **Proyecto Firebase real**: solicitud de Luna enviada | Documento `Pendiente` verificado en `solicitudes_adopcion` de `red-huella-flutter` |
+| 21 | `21_duplicado_ver_solicitudes.png` | Mejora de UX (08/12, nube): solicitud repetida de Luna | Mensaje claro y botón "Ver mis solicitudes", que abre la lista con Luna `Pendiente` |
+| 22 | `22_favoritos_vacio.png` | Mejora de UX: Favoritos sin datos | Ícono, mensaje e indicación de qué hacer |
+| 23 | `23_recuperar_contrasena.png` | Mejora de UX (nube): "¿Olvidaste tu contraseña?" | Firebase acepta el pedido; aviso que no revela si el correo existe |
 
 ## Video del recorrido
 
@@ -47,6 +50,6 @@ con ambos integrantes se graba aparte (`docs/guion_demo.md`).
 - El manifiesto principal no declaraba el permiso `INTERNET`; sin él, la
   versión release no podría conectarse a Firebase, OSM ni Cloudinary.
 
-Las capturas 01–18 usan los emuladores locales; 19 y 20, el proyecto Firebase real.
+Las capturas 01–18 usan los emuladores locales; 19–23, el proyecto Firebase real.
 
 Estas pruebas no reemplazan las pruebas funcionales que hará Estefania (RH-12).

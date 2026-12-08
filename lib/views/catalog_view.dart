@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../viewmodels/catalog_model.dart';
 import '../viewmodels/session_model.dart';
 import '../widgets/pet_photo.dart';
+import '../widgets/empty_state.dart';
 import '../widgets/screen_state.dart';
 
 enum _Action { favorites, requests, publish, signOut }
@@ -72,8 +73,10 @@ class CatalogView extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             children: [
               if (!model.loading && model.error == null && model.pets.isEmpty)
-                const ListTile(
-                  title: Text('Por ahora no hay mascotas disponibles.'),
+                const EmptyState(
+                  icon: Icons.pets,
+                  title: 'Por ahora no hay mascotas disponibles.',
+                  hint: 'Desliza hacia abajo para actualizar la lista.',
                 ),
               for (final pet in model.pets)
                 Card(

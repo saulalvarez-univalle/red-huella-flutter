@@ -113,7 +113,7 @@ flutter test
 node test/remote/reglas_firestore_test.mjs
 ```
 
-Resultado al 04/12/2026: análisis sin problemas, 25/25 pruebas Flutter y
+Resultado al 08/12/2026: análisis sin problemas, 26/26 pruebas Flutter y
 24/24 pruebas de reglas de Firestore (con los emuladores encendidos).
 
 ## Estructura
@@ -141,7 +141,8 @@ entrega/                Material para la entrega en Teams
   sesión, catálogo y solicitud escrita en la nube (capturas 19 y 20). Los
   emuladores se mantienen para las pruebas de reglas.
 - **Cloudinary:** preset *unsigned* exclusivo `redhuella_flutter` con carpeta propia, probado desde la app el 06/12. El plan gratuito permite un solo entorno, así que comparte la cuenta `advd7nre` con otro proyecto del integrador (no con Red Huella web).
-- **Aportes de Estefania:** revisión de UX, ejecución de pruebas y video.
+- **Revisión de UX de Estefania:** sus 3 observaciones se aplicaron (recuperar contraseña, botón a "Mis solicitudes" tras un duplicado, listas vacías con indicación).
+- **Pendiente humano:** pruebas de Estefania desde el APK y video con ambos integrantes.
 
 ## Seguridad
 

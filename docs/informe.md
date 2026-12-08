@@ -42,6 +42,12 @@ repositorios falsos.
 traduce los errores a mensajes en español: credenciales incorrectas, sin
 conexión, permiso denegado, solicitud duplicada o Cloudinary sin configurar.
 
+**Mejoras por la revisión de UX (RH-11).** Las tres observaciones de
+Estefania se aplicaron: enlace "¿Olvidaste tu contraseña?" (correo de
+restablecimiento de Firebase), botón "Ver mis solicitudes" cuando una
+solicitud se rechaza por duplicada y listas vacías con ícono e indicación de
+qué hacer.
+
 ## 3. Bases de datos
 
 **Cloud Firestore (nube).** Colecciones `users`, `albergues`, `mascotas` y
@@ -64,8 +70,8 @@ Probado el 06/12: el refugio publicó a Toby con foto y apareció en el catálog
 
 ## 4. Pruebas
 
-Automatizadas (04/12/2026): `flutter analyze` sin problemas; `flutter test`
-25/25 (ViewModels, rutas protegidas, SQLite, errores de Firebase, mapa y
+Automatizadas (08/12/2026): `flutter analyze` sin problemas; `flutter test`
+26/26 (ViewModels, rutas protegidas, SQLite, errores de Firebase, mapa y
 Cloudinary con cliente simulado); reglas de Firestore 24/24.
 
 Pruebas funcionales en el emulador Android contra Firebase local (capturas y

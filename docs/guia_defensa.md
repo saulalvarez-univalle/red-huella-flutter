@@ -23,7 +23,7 @@ debe poder abrir el archivo y explicarlo con sus palabras.
 | ¿Cómo ve el usuario que algo carga o falla? | Barra de progreso y mensaje con "Reintentar" | `lib/widgets/screen_state.dart` |
 | ¿Cómo se guardan los favoritos? | Tabla `favoritos` en SQLite con clave `(user_id, mascota_id)` | `lib/data/local/` |
 | ¿Cuáles son los 3 casos de prueba? | Contraseña incorrecta, solicitud y duplicado, favorito tras reiniciar | `docs/informe.md` §4, `docs/evidencias/` |
-| ¿Qué cambiarían de la interfaz? | _Completar con las observaciones de la revisión de UX (RH-11)_ | Tarjeta RH-11 |
+| ¿Qué cambiaron de la interfaz? | Las 3 observaciones de la revisión de UX ya se aplicaron: recuperar contraseña, ir a "Mis solicitudes" tras un duplicado y listas vacías que explican qué hacer | `docs/qa/revision_ux.md`, `lib/views/login_view.dart`, `lib/views/request_view.dart`, `lib/widgets/empty_state.dart` |
 | ¿Por qué el mapa no muestra coordenadas? | Regla heredada de Red Huella: se muestra dirección y marcador, no números | `lib/widgets/mapa_refugio.dart` |
 
 ## Uso de IA

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../viewmodels/my_requests_model.dart';
+import '../widgets/empty_state.dart';
 import '../widgets/screen_state.dart';
 
 class MyRequestsView extends StatelessWidget {
@@ -24,7 +25,12 @@ class MyRequestsView extends StatelessWidget {
               if (!model.loading &&
                   model.error == null &&
                   model.requests.isEmpty)
-                const ListTile(title: Text('Todavía no enviaste solicitudes.')),
+                const EmptyState(
+                  icon: Icons.assignment_outlined,
+                  title: 'Todavía no enviaste solicitudes.',
+                  hint: 'Elige una mascota del catálogo y toca '
+                      '"Solicitar adopción".',
+                ),
               for (final request in model.requests)
                 ListTile(
                   title: Text(

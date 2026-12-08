@@ -26,6 +26,31 @@ class _LoginViewState extends State<LoginView> {
     super.dispose();
   }
 
+  /// Usa el correo escrito en el formulario; solo valida ese campo para no
+  /// pedir la contraseña que el usuario olvidó.
+  Future<void> _forgotPassword(LoginModel model) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final emailError = emailField(_email.text);
+    if (emailError != null) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Escribe tu correo electrónico para recuperarla.'),
+        ),
+      );
+      return;
+    }
+    if (await model.resetPassword(_email.text.trim())) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Si el correo está registrado, te llegará un enlace para '
+            'restablecer la contraseña.',
+          ),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final model = context.watch<LoginModel>();
@@ -63,6 +88,10 @@ class _LoginViewState extends State<LoginView> {
                       }
                     },
               child: const Text('Ingresar'),
+            ),
+            TextButton(
+              onPressed: model.loading ? null : () => _forgotPassword(model),
+              child: const Text('¿Olvidaste tu contraseña?'),
             ),
             TextButton(
               onPressed: model.loading ? null : () => context.go('/registro'),

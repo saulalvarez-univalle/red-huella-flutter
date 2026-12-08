@@ -12,3 +12,12 @@ class AppException implements Exception {
   @override
   String toString() => mensaje;
 }
+
+/// El adoptante ya tiene una solicitud Pendiente o Aprobada para la mascota.
+///
+/// Es un caso propio para que la pantalla ofrezca ir a "Mis solicitudes" en
+/// lugar de dejar al usuario sin salida (revisión de UX de Estefania, RH-11).
+class SolicitudDuplicadaException extends AppException {
+  const SolicitudDuplicadaException()
+    : super('Ya tienes una solicitud activa para esta mascota.');
+}
