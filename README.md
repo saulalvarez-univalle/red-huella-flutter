@@ -42,7 +42,30 @@ Proyecto Integrador Final Flutter · Universidad Privada del Valle.
 | Mapas | flutter_map + OpenStreetMap |
 | Fotos | Cloudinary (subida *unsigned*) |
 
-## Ejecutar con los emuladores de Firebase (datos de demostración)
+## Ejecutar contra el proyecto Firebase real
+
+Proyecto `red-huella-flutter` (creado por Estefania Laredo; Saul es
+propietario). Las claves web de Firebase son públicas por diseño: la seguridad
+la dan `firestore.rules`. Se guardan en un `.env` local (excluido de git) con
+`FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_SENDER_ID` y
+`FIREBASE_PROJECT_ID`; se obtienen con
+`npx firebase-tools apps:sdkconfig ANDROID --project red-huella-flutter`.
+
+```bash
+set -a; source .env; set +a
+```
+
+```bash
+flutter run --dart-define=FIREBASE_API_KEY=$FIREBASE_API_KEY --dart-define=FIREBASE_APP_ID=$FIREBASE_APP_ID --dart-define=FIREBASE_SENDER_ID=$FIREBASE_SENDER_ID --dart-define=FIREBASE_PROJECT_ID=$FIREBASE_PROJECT_ID --dart-define=CLOUDINARY_CLOUD_NAME=advd7nre --dart-define=CLOUDINARY_UPLOAD_PRESET=redhuella_flutter
+```
+
+Las mismas opciones con `flutter build apk --release` generan el APK para
+instalar en un celular. Reglas e índices: `npx firebase-tools deploy --only
+firestore --project red-huella-flutter`. Datos de demostración en la nube:
+`node tool/sembrar_nube.mjs` (la contraseña de esas cuentas va en
+`CLAVE_DEMO_NUBE`, solo en el `.env` local).
+
+## Ejecutar con los emuladores de Firebase (sin tocar la nube)
 
 Requisitos: Flutter 3.50+, Node 20+, Java 21 y un emulador Android.
 
@@ -90,7 +113,7 @@ flutter test
 node test/remote/reglas_firestore_test.mjs
 ```
 
-Resultado al 04/12/2026: análisis sin problemas, 25/25 pruebas Flutter y
+Resultado al 08/12/2026: análisis sin problemas, 26/26 pruebas Flutter y
 24/24 pruebas de reglas de Firestore (con los emuladores encendidos).
 
 ## Estructura
@@ -105,22 +128,27 @@ lib/data/local/         SQLite
 lib/viewmodels/         ViewModels (ChangeNotifier)
 lib/views/              Pantallas (View)
 lib/widgets/            Piezas reutilizables (mapa, foto, estados)
-tool/                   Semilla de datos sintéticos para los emuladores
+tool/                   Semillas de datos sintéticos (emuladores y nube)
 docs/                   Alcance, informe, pruebas, evidencias y registro de IA
 entrega/                Material para la entrega en Teams
 ```
 
 ## Estado y pendientes
 
-- **Firebase:** la app corre contra los emuladores locales. La cuenta de
-  Google Cloud alcanzó su cuota de proyectos; el proyecto propio se creará
-  cuando se libere cupo.
+- **Firebase:** proyecto real `red-huella-flutter` activo desde el 07/12
+  (Auth con correo/contraseña, Firestore en `nam5`, reglas e índices
+  desplegados, app Android registrada). Probado desde la app: inicio de
+  sesión, catálogo y solicitud escrita en la nube (capturas 19 y 20). Los
+  emuladores se mantienen para las pruebas de reglas.
 - **Cloudinary:** preset *unsigned* exclusivo `redhuella_flutter` con carpeta propia, probado desde la app el 06/12. El plan gratuito permite un solo entorno, así que comparte la cuenta `advd7nre` con otro proyecto del integrador (no con Red Huella web).
-- **Aportes de Estefania:** revisión de UX, ejecución de pruebas y video.
+- **Revisión de UX de Estefania:** sus 3 observaciones se aplicaron (recuperar contraseña, botón a "Mis solicitudes" tras un duplicado, listas vacías con indicación).
+- **Pendiente humano:** pruebas de Estefania desde el APK y video con ambos integrantes.
 
 ## Seguridad
 
 El repositorio no contiene contraseñas reales, tokens ni el API Secret de
 Cloudinary. La contraseña de `tool/sembrar_demo.mjs` solo existe en los
-emuladores locales. El tráfico HTTP sin cifrar se permite solo en debug y
+emuladores locales; la de las cuentas de demostración en la nube vive solo en
+el `.env` local, fuera del repositorio. La semilla de la nube usa la sesión de
+firebase-tools del propietario, sin cuentas de servicio ni llaves privadas. El tráfico HTTP sin cifrar se permite solo en debug y
 solo hacia los emuladores.

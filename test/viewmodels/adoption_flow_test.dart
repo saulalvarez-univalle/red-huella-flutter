@@ -98,6 +98,15 @@ void main() {
     },
   );
 
+  test('Pide el correo de recuperación de contraseña', () async {
+    final login = LoginModel(auth);
+    addTearDown(login.dispose);
+
+    expect(await login.resetPassword(' Adoptante@RedHuella.test '), isTrue);
+    expect(login.error, isNull);
+    expect(auth.recuperaciones, ['adoptante@redhuella.test']);
+  });
+
   test('Envía una solicitud pendiente y comunica un duplicado', () async {
     await auth.iniciarSesion(
       email: 'adoptante@redhuella.test',
@@ -117,6 +126,7 @@ void main() {
     expect(await request.submit(data), isTrue);
     expect(await request.submit(data), isFalse);
     expect(request.error, 'Ya tienes una solicitud activa para esta mascota.');
+    expect(request.duplicate, isTrue, reason: 'la vista ofrece ir a Mis solicitudes');
     expect(await list.load(), isTrue);
     expect(list.requests.single.estado, 'Pendiente');
     expect(list.requests.single.id, request.requestId);

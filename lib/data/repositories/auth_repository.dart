@@ -21,5 +21,8 @@ abstract class AuthRepository {
     required String password,
   });
 
+  /// Envía el correo de Firebase para restablecer la contraseña.
+  Future<void> enviarRecuperacion(String email);
+
   Future<void> cerrarSesion();
 }

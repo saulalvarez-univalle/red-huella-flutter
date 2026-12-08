@@ -60,9 +60,7 @@ class SolicitudRepositoryFirebase implements SolicitudRepository {
       });
 
       if (tieneSolicitudActiva) {
-        throw const AppException(
-          'Ya tienes una solicitud activa para esta mascota.',
-        );
+        throw const SolicitudDuplicadaException();
       }
 
       final docRef = await _solicitudes.add({

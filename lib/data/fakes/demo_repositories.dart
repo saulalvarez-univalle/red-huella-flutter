@@ -88,6 +88,14 @@ class FakeAuthRepository implements AuthRepository {
     return _signIn(user);
   }
 
+  /// Correos a los que se pidió recuperar la contraseña (para las pruebas).
+  final recuperaciones = <String>[];
+
+  @override
+  Future<void> enviarRecuperacion(String email) async {
+    recuperaciones.add(email.trim().toLowerCase());
+  }
+
   @override
   Future<void> cerrarSesion() async {
     _current = null;
@@ -244,9 +252,7 @@ class FakeSolicitudRepository implements SolicitudRepository {
           request.mascotaId == pet.id &&
           ['Pendiente', 'Aprobada'].contains(request.estado),
     )) {
-      throw const AppException(
-        'Ya tienes una solicitud activa para esta mascota.',
-      );
+      throw const SolicitudDuplicadaException();
     }
     final id = 'request-${_requests.length + 1}';
     _requests.add(

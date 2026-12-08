@@ -84,6 +84,12 @@ class _RequestViewState extends State<RequestView> {
                     },
               child: const Text('Enviar solicitud'),
             ),
+            if (model.duplicate)
+              OutlinedButton.icon(
+                onPressed: () => context.pushReplacement('/mis-solicitudes'),
+                icon: const Icon(Icons.assignment_outlined),
+                label: const Text('Ver mis solicitudes'),
+              ),
           ],
         ),
       ),
