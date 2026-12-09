@@ -92,8 +92,8 @@ HTTP sin cifrar hacia el emulador de Firebase (se permitió solo en debug) y
 faltaba el permiso `INTERNET` en el manifiesto principal.
 
 Estefania Laredo repitió los 3 casos el 08/12 desde el APK contra el proyecto
-real; los tres pasaron (`docs/qa/resultados_estefania.md`). Sus capturas se
-agregan en `docs/evidencias/estefania/`.
+real; los tres pasaron (`docs/qa/resultados_estefania.md`). Sus capturas,
+tomadas en su celular, están en `docs/evidencias/estefania/`.
 
 ## 5. Aportes del equipo
 
