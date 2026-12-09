@@ -11,3 +11,11 @@ Dispositivo: (emulador Android / celular) · Entorno: (emuladores Firebase / pro
 
 ## Problemas encontrados
 Ninguno
+
+## Capturas (desde el celular de Estefania, 09/12)
+
+| # | Archivo | Qué muestra |
+|---|---|---|
+| 1 | `docs/evidencias/estefania/1_contrasena_incorrecta.jpg` | "Correo o contraseña incorrectos." al ingresar con su cuenta |
+| 2 | `docs/evidencias/estefania/2_solicitud_duplicada.jpg` | "Ya tienes una solicitud activa para esta mascota." al repetir la solicitud |
+| 3 | `docs/evidencias/estefania/3_favorito_guardado.jpg` | Canela guardada en favoritos ("Quitar de favoritos") |

@@ -53,3 +53,9 @@ con ambos integrantes se graba aparte (`docs/guion_demo.md`).
 Las capturas 01–18 usan los emuladores locales; 19–23, el proyecto Firebase real.
 
 Estas pruebas no reemplazan las pruebas funcionales que hará Estefania (RH-12).
+
+## Capturas de Estefania Laredo (`estefania/`)
+
+Tomadas por Estefania en su celular Android con el APK, contra el proyecto
+real, y enviadas a Saul por Teams el 09/12: contraseña incorrecta, solicitud
+duplicada y favorito guardado.
