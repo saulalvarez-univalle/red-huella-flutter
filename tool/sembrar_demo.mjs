@@ -215,7 +215,7 @@ export function catalogoDemo(uids, ahora) {
     },
   ];
 
-  // 6 mascotas con fotos públicas de ejemplo (2 por refugio).
+  // 12 mascotas con fotos públicas de ejemplo (4 por refugio).
   const mascotas = [
     {
       id: "mas-luna",
@@ -324,6 +324,114 @@ export function catalogoDemo(uids, ahora) {
       estadoAdopcion: "Disponible",
       activo: true,
       fechaRegistro: new Date(ahora.getTime() - 1000 * 60 * 60),
+    },
+    {
+      id: "mas-rocky",
+      albergueId: "alb-cochabamba",
+      nombre: "Rocky",
+      especie: "Perro",
+      raza: "Golden mestizo",
+      edadAproximada: 3,
+      sexo: "Macho",
+      tamano: "Grande",
+      descripcion:
+        "Tranquilo y muy noble. Ideal para familias con niños y casa con patio.",
+      fotosUrls: [
+        "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80",
+      ],
+      estadoAdopcion: "Disponible",
+      activo: true,
+      fechaRegistro: new Date(ahora.getTime() - 1000 * 60 * 60 * 12),
+    },
+    {
+      id: "mas-mia",
+      albergueId: "alb-cochabamba",
+      nombre: "Mía",
+      especie: "Gato",
+      raza: "Atigrada",
+      edadAproximada: 2,
+      sexo: "Hembra",
+      tamano: "Pequeño",
+      descripcion:
+        "Gatita independiente pero cariñosa. Esterilizada y con vacunas al día.",
+      fotosUrls: [
+        "https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=800&q=80",
+      ],
+      estadoAdopcion: "Disponible",
+      activo: true,
+      fechaRegistro: new Date(ahora.getTime() - 1000 * 60 * 60 * 11),
+    },
+    {
+      id: "mas-toto",
+      albergueId: "alb-lapaz",
+      nombre: "Toto",
+      especie: "Perro",
+      raza: "Bulldog francés mestizo",
+      edadAproximada: 2,
+      sexo: "Macho",
+      tamano: "Pequeño",
+      descripcion:
+        "Pequeño y simpático, se adapta bien a departamento y al frío de La Paz.",
+      fotosUrls: [
+        "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80",
+      ],
+      estadoAdopcion: "Disponible",
+      activo: true,
+      fechaRegistro: new Date(ahora.getTime() - 1000 * 60 * 60 * 10),
+    },
+    {
+      id: "mas-pelusa",
+      albergueId: "alb-lapaz",
+      nombre: "Pelusa",
+      especie: "Gato",
+      raza: "Pelo semilargo",
+      edadAproximada: 1,
+      sexo: "Hembra",
+      tamano: "Pequeño",
+      descripcion:
+        "Muy juguetona y sociable con otros gatos. Le encanta trepar.",
+      fotosUrls: [
+        "https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=800&q=80",
+      ],
+      estadoAdopcion: "Disponible",
+      activo: true,
+      fechaRegistro: new Date(ahora.getTime() - 1000 * 60 * 60 * 9),
+    },
+    {
+      id: "mas-chispa",
+      albergueId: "alb-santacruz",
+      nombre: "Chispa",
+      especie: "Perro",
+      raza: "Terrier mestizo",
+      edadAproximada: 4,
+      sexo: "Hembra",
+      tamano: "Mediano",
+      descripcion:
+        "Activa y muy inteligente. Necesita paseos diarios y aprende trucos rápido.",
+      fotosUrls: [
+        "https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=800&q=80",
+      ],
+      estadoAdopcion: "Disponible",
+      activo: true,
+      fechaRegistro: new Date(ahora.getTime() - 1000 * 60 * 60 * 8),
+    },
+    {
+      id: "mas-negrito",
+      albergueId: "alb-santacruz",
+      nombre: "Negrito",
+      especie: "Perro",
+      raza: "Pug mestizo",
+      edadAproximada: 5,
+      sexo: "Macho",
+      tamano: "Pequeño",
+      descripcion:
+        "Dormilón y muy apegado a las personas. Rescatado de la calle, ya recuperado.",
+      fotosUrls: [
+        "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80",
+      ],
+      estadoAdopcion: "Disponible",
+      activo: true,
+      fechaRegistro: new Date(ahora.getTime() - 1000 * 60 * 60 * 7),
     },
   ];
 
