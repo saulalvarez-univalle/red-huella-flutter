@@ -16,8 +16,8 @@ Paquete para publicar en Teams. La publicación la hace un integrante.
 | async/await, carga, validaciones y errores | `ScreenModel`, `ScreenState`, `form_fields.dart` | Hecho |
 | Git, GitHub y Trello | repositorio, PR, tablero | Hecho |
 | README | `README.md` | Hecho |
-| Informe (máx. 3 páginas) | `docs/informe.md` · `Informe_RedHuellaFlutter.docx` (2 páginas en Word, 08/12) | Listo; falta la fila de aportes de Estefania |
-| 3 pruebas con resultados | `docs/informe.md` §4, `docs/evidencias/` | Hechas por el integrador; falta la ejecución de Estefania |
+| Informe (máx. 3 páginas) | `docs/informe.md` · `Informe_RedHuellaFlutter.docx` (2 páginas en Word, 09/12) | Hecho |
+| 3 pruebas con resultados | `docs/informe.md` §4, `docs/evidencias/` | Hechas por el integrador y por Estefania (08/12); faltan sus capturas |
 | Video con ambos integrantes | `docs/guion_demo.md` | Pendiente (humano) |
 
 ## Archivos para subir
@@ -39,7 +39,8 @@ Paquete para publicar en Teams. La publicación la hace un integrante.
 - [ ] Video grabado por ambos (guion en `docs/guion_demo.md`).
 - [x] Proyecto Firebase real (creado por Estefania, 07/12) conectado y probado.
 - [x] Revisión de UX de Estefania aplicada en la app.
-- [ ] Estefania: ejecutar los 3 casos desde el APK y registrar resultados y su aporte en el informe (PR propio).
+- [x] Estefania: ejecutó los 3 casos desde el APK y registró resultados y su aporte (PR #11). Faltan sus capturas.
+- [x] Tarea 3 entregada en Teams el 09/12 a las 11:15 (informe, APK, video del recorrido, repositorio y Trello).
 - [ ] Fusionar los PR pendientes en `main`.
 - [x] Cloudinary: preset propio y publicación con foto probada (06/12).
 - [ ] Ensayar la defensa con `docs/guia_defensa.md`.
