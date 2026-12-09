@@ -91,14 +91,16 @@ Durante la prueba se encontraron y corrigieron dos fallas: Android bloqueaba
 HTTP sin cifrar hacia el emulador de Firebase (se permitió solo en debug) y
 faltaba el permiso `INTERNET` en el manifiesto principal.
 
-_Ejecución de los casos por Estefania Laredo: pendiente (RH-12)._
+Estefania Laredo repitió los 3 casos el 08/12 desde el APK contra el proyecto
+real; los tres pasaron (`docs/qa/resultados_estefania.md`). Sus capturas se
+agregan en `docs/evidencias/estefania/`.
 
 ## 5. Aportes del equipo
 
 | Integrante | Aporte |
 |---|---|
 | Saul Alvarez | Coordinación, tablero, alcance, integración de ramas y PR, pruebas en emulador, documentación |
-| Estefania Laredo | Revisión de UX desde su cuenta (`docs/qa/revision_ux.md`, PR #7); ejecución de pruebas y video — _pendiente_ |
+| Estefania Laredo | Creó el proyecto Firebase `red-huella-flutter`; revisión de UX desde su cuenta (`docs/qa/revision_ux.md`, PR #7); ejecución de las 3 pruebas en celular (`docs/qa/resultados_estefania.md`) |
 
 Uso de IA (permitido por la consigna): Claude Code, Codex y Gemini trabajaron
 desde la cuenta de Saul, en ramas separadas y con la línea `Co-Authored-By`
