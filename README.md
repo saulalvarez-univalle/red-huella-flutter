@@ -17,7 +17,8 @@ Proyecto Integrador Final Flutter · Universidad Privada del Valle.
 | Evidencias del recorrido | [docs/evidencias/](docs/evidencias/) |
 | Guion de demo y guía de defensa | [docs/guion_demo.md](docs/guion_demo.md) · [docs/guia_defensa.md](docs/guia_defensa.md) |
 | Registro de uso de IA | [docs/registro_ia.md](docs/registro_ia.md) |
-| Video | _pendiente: lo graban ambos integrantes_ |
+| Video demostrativo (5:52) | [docs/evidencias/video_demostrativo.mp4](docs/evidencias/video_demostrativo.mp4) |
+| Aportes individuales y presentación | [entrega/final/](entrega/final/) |
 
 ## Funcionalidades (MVP)
 
@@ -113,7 +114,7 @@ flutter test
 node test/remote/reglas_firestore_test.mjs
 ```
 
-Resultado al 08/12/2026: análisis sin problemas, 26/26 pruebas Flutter y
+Resultado al 10/12/2026: análisis sin problemas, 26/26 pruebas Flutter y
 24/24 pruebas de reglas de Firestore (con los emuladores encendidos).
 
 ## Estructura
@@ -142,7 +143,8 @@ entrega/                Material para la entrega en Teams
   emuladores se mantienen para las pruebas de reglas.
 - **Cloudinary:** preset *unsigned* exclusivo `redhuella_flutter` con carpeta propia, probado desde la app el 06/12. El plan gratuito permite un solo entorno, así que comparte la cuenta `advd7nre` con otro proyecto del integrador (no con Red Huella web).
 - **Revisión de UX de Estefania:** sus 3 observaciones se aplicaron (recuperar contraseña, botón a "Mis solicitudes" tras un duplicado, listas vacías con indicación).
-- **Pendiente humano:** pruebas de Estefania desde el APK y video con ambos integrantes.
+- **Pruebas en celular:** Estefania ejecutó los 3 casos desde el APK y pasaron ([resultados](docs/qa/resultados_estefania.md)).
+- **Próximos pasos:** que el refugio responda solicitudes desde la app, notificaciones y seguimiento después de la adopción.
 
 ## Seguridad
 

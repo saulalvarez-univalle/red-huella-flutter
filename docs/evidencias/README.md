@@ -42,6 +42,13 @@ pantalla de Android, sin voz): inicio de sesión → catálogo → detalle de Ca
 solicitudes → Favoritos → cerrar sesión. Es una evidencia técnica; el video
 con ambos integrantes se graba aparte (`docs/guion_demo.md`).
 
+`video_demostrativo.mp4` (5 min 52 s, 10/12/2026): recorrido completo en el
+emulador Android contra los emuladores de Firebase, con subtítulos y narración
+de **voz sintética** (no es la voz de los integrantes). Incluye validaciones,
+error de credenciales, catálogo, mapa, favoritos sin conexión, solicitud,
+duplicado, publicación con foto en Cloudinary y cierre de sesión, más las
+capturas del proyecto real y de las pruebas de Estefania.
+
 ## Hallazgos corregidos durante la prueba
 
 - Android bloqueaba HTTP sin cifrar hacia `10.0.2.2`, por lo que Auth fallaba
@@ -58,4 +65,4 @@ Estas pruebas no reemplazan las pruebas funcionales que hará Estefania (RH-12).
 
 Tomadas por Estefania en su celular Android con el APK, contra el proyecto
 real, y enviadas a Saul por Teams el 09/12: contraseña incorrecta, solicitud
-duplicada y favorito guardado.
+duplicada y favorito guardado. Su correo y su teléfono están tapados.
