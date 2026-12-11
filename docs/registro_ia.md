@@ -18,6 +18,8 @@ GitHub (`saulalvarez-univalle`). Sus commits llevan la línea
 | 04/12/2026 | Claude Code (Opus) | README, informe, guion de demo, guía de defensa y paquetes de las Tareas 2 y 3 | `integracion` | Borradores; los aportes de Estefania quedan marcados como pendientes |
 
 | 06/12/2026 | Claude Code (Opus) | Preset *unsigned* `redhuella_flutter` en Cloudinary (autorizado por Saul) y prueba de publicar con foto en el emulador | `cloudinary-propio` | Foto en `res.cloudinary.com`, capturas 16–18 |
+| 08–09/12/2026 | Claude Code (Opus) | Mejoras de UX pedidas por Estefania, datos de demostración, informe en Word y orden de sus capturas | PR #9, #10, #12, #13 y commits 6f524ff y dfe4568 del PR #11 | Los commits 6f524ff, dfe4568, 0602644 y 437e61f no llevan `Co-Authored-By`; se registran aquí |
+| 10–11/12/2026 | Claude Code (Opus) | Video demostrativo (grabación, montaje y narración sintética), presentación, relación de aportes y listas de verificación en Trello | `entrega-evidencias-finales` | Material para la entrega final; lo revisan ambos integrantes |
 
 ## Bloqueos de infraestructura
 
@@ -34,8 +36,8 @@ GitHub (`saulalvarez-univalle`). Sus commits llevan la línea
 - **Cloudinary:** el plan gratuito de Saul permite un solo entorno (`advd7nre`). Se creó un preset y una carpeta exclusivos para este proyecto.
 - **Estefania:** colaboradora del repositorio (`EstefaniaLaredo`) desde el 06/12; creó el proyecto Firebase `red-huella-flutter` el 07/12.
 
-## Aportes humanos pendientes
+## Aportes humanos
 
-- **Estefania Laredo:** colaboradora (`EstefaniaLaredo`); revisión de UX con commits propios y PR #7, fusionado el 07/12. Creó el proyecto Firebase (07/12). Pendiente: ejecución de pruebas (desde el APK en su celular) y video.
+- **Estefania Laredo:** colaboradora (`EstefaniaLaredo`); revisión de UX con commits propios y PR #7, fusionado el 07/12. Creó el proyecto Firebase (07/12). Ejecutó los 3 casos de prueba desde el APK en su celular (PR #11). Pendiente: revisar el video.
 - **Saul Alvarez:** confirmar la distribución, revisar y aprobar los PR, grabar
   el video con Estefania.
